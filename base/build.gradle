@@ -27,11 +27,20 @@ subprojects { Project project ->
     // Change buildDir first so that all plugins pick up the new value.
     project.buildDir = project.file("$project.parent.buildDir/$project.name")
 
+    // only configure leaf projects.
+    if (!project.getSubprojects().isEmpty()) return
+
+    apply plugin: 'java'
     apply plugin: 'clone-artifacts'
 
     repositories {
         maven { url = uri(rootProject.cloneArtifacts.mainRepo) }
         maven { url = uri(rootProject.cloneArtifacts.secondaryRepo) }
+    }
+
+    test {
+        // todo: disable this for CI since we'll use the CI UI to do the report.
+        reports.html.enabled = true
     }
 
     apply from: "$rootDir/buildSrc/base/base.gradle"
@@ -57,5 +66,3 @@ task copyGradleProperty(type: Copy) {
     from { "${System.env.HOME}/.gradle/gradle.properties" }
     into { gradle.gradleUserHomeDir }
 }
-
-foo

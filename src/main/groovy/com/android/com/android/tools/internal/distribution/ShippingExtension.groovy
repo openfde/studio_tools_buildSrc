@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.build.gradle.buildsrc;
+package com.android.com.android.tools.internal.distribution;
 
 /**
  * Extension for the project to know if the project is shipping or not.

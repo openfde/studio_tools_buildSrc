@@ -14,18 +14,12 @@
  * limitations under the License.
  */
 
-package com.android.build.gradle.buildsrc
-import org.gradle.api.Project
-import org.gradle.api.tasks.TaskAction
+package com.android.com.android.tools.internal.distribution;
 
-class DownloadArtifactsTask extends BaseTask {
-
-    Project project
-    File mainRepo
-    File secondaryRepo
-
-    @TaskAction
-    public void downloadArtifacts() {
-        new ArtifactDownloader(getProject(), getMainRepo(), getSecondaryRepo()).downloadArtifacts()
-    }
+/**
+ * Basic extension for the distribution plugin
+ */
+public class DistributionExtension {
+    String destinationPath
+    String dependenciesRepo
 }

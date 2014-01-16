@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.build.gradle.buildsrc
+package com.android.com.android.tools.internal.distribution
 
 import com.google.common.collect.Sets
 import org.gradle.api.Project

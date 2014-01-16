@@ -14,7 +14,9 @@
  * limitations under the License.
  */
 
-package com.android.build.gradle.buildsrc
+package com.android.tools.internal.artifacts
+
+import com.android.tools.internal.BaseTask
 import com.google.common.base.Charsets
 import com.google.common.collect.Sets
 import com.google.common.hash.HashCode

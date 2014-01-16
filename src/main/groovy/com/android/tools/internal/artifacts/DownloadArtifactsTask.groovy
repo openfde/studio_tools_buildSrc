@@ -14,12 +14,21 @@
  * limitations under the License.
  */
 
-package com.android.build.gradle.buildsrc;
+package com.android.tools.internal.artifacts
 
-/**
- * Extension for the clone-artifact plugin that is applied to the root project.
- */
-public class CloneArtifactsExtension {
-    String mainRepo
-    String secondaryRepo
+import com.android.tools.internal.BaseTask
+import com.android.tools.internal.artifacts.ArtifactDownloader
+import org.gradle.api.Project
+import org.gradle.api.tasks.TaskAction
+
+class DownloadArtifactsTask extends BaseTask {
+
+    Project project
+    File mainRepo
+    File secondaryRepo
+
+    @TaskAction
+    public void downloadArtifacts() {
+        new ArtifactDownloader(getProject(), getMainRepo(), getSecondaryRepo()).downloadArtifacts()
+    }
 }
