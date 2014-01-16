@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-package com.android.build.gradle.buildsrc;
+package com.android.tools.internal.packaging;
 
 /**
- * Extension for the project to know if the project is shipping or not.
+ * Basic extension for the distribution plugin
  */
-public class ShippingExtension {
-    boolean isShipping = true
-    List<String> launcherScripts
+public class DistributionExtension {
+    String destinationPath
+    String dependenciesRepo
 }

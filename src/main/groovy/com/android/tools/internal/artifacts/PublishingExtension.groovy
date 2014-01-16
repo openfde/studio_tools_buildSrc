@@ -14,12 +14,11 @@
  * limitations under the License.
  */
 
-package com.android.build.gradle.buildsrc;
+package com.android.tools.internal.artifacts;
 
 /**
- * Extension for the clone-artifact plugin that is applied to the root project.
+ * Extension for the project to know if the project is published or not.
  */
-public class CloneArtifactsExtension {
-    String mainRepo
-    String secondaryRepo
+public class PublishingExtension {
+    boolean isPublished = true
 }
