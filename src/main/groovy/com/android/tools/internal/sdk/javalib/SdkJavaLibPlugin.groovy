@@ -15,21 +15,27 @@
  */
 
 package com.android.tools.internal.sdk.javalib
-
-import com.android.tools.internal.sdk.BaseSdkPlugin
+import com.android.tools.internal.sdk.base.BaseSdkPlugin
+import com.android.tools.internal.sdk.base.PlatformConfig
 import com.google.common.collect.Sets
 import org.gradle.api.Project
 import org.gradle.api.artifacts.Configuration
 import org.gradle.api.artifacts.ResolvedArtifact
 import org.gradle.api.tasks.bundling.Jar
+import org.gradle.internal.reflect.Instantiator
+
+import javax.inject.Inject
 
 public class SdkJavaLibPlugin extends BaseSdkPlugin {
+
+    @Inject
+    public SdkJavaLibPlugin(Instantiator instantiator) {
+        super(instantiator)
+    }
 
     @Override
     void apply(Project project) {
         super.apply(project)
-
-        SdkComponentExtension extension = project.extensions.create("sdkPackaging", SdkComponentExtension)
 
         File sdkDir =  new File(project.buildDir, "sdk")
 
@@ -64,21 +70,28 @@ public class SdkJavaLibPlugin extends BaseSdkPlugin {
         // ----------
 
         // now do the copy files tasks.
-        CopySdkToolsFilesTask copyFiles = project.tasks.create("copyFiles", CopySdkToolsFilesTask)
-        copyFiles.conventionMapping.mainJar = { buildTask.archivePath }
-        copyFiles.conventionMapping.dependencyFolder = { copyDepTask.outputDir }
-        copyFiles.conventionMapping.noticeFolder = { gatherNoticesTask.outputDir }
-        copyFiles.conventionMapping.launcherScripts = {
-            if (extension.launcherScripts != null) {
-                return project.files(extension.launcherScripts).files
+//        CopySdkToolsFilesTask copyFiles = project.tasks.create("copyFiles", CopySdkToolsFilesTask)
+//        copyFiles.conventionMapping.mainJar = { buildTask.archivePath }
+//        copyFiles.conventionMapping.dependencyFolder = { copyDepTask.outputDir }
+//        copyFiles.conventionMapping.noticeFolder = { gatherNoticesTask.outputDir }
+//        copyFiles.conventionMapping.outputDir = { sdkRoot }
+
+        // register the jar as an item to copy
+        for (PlatformConfig platform : extension.getPlatforms()) {
+            platform.file(buildTask.getArchivePath()) {
+                into 'lib/'
+                builtBy buildTask
             }
-            return Collections.emptyList()
+
+            platform.file(copyDepTask.outputDir) {
+                into 'lib/'
+                builtBy copyDepTask
+            }
         }
-        copyFiles.conventionMapping.outputDir = { sdkRoot }
 
-        copyFiles.dependsOn buildTask, copyDepTask, gatherNoticesTask
+//        copyFiles.dependsOn buildTask, copyDepTask, gatherNoticesTask
 
-        copySdkToolsFiles.dependsOn copyFiles
+//        copySdkToolsFiles.dependsOn copyFiles
     }
 
     private String getClassPath() {

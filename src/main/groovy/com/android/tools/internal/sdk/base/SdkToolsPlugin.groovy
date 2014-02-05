@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.tools.internal.sdk
+package com.android.tools.internal.sdk.base
 
 import com.google.common.collect.Lists
 import org.gradle.api.NamedDomainObjectSet
@@ -25,48 +25,63 @@ import org.gradle.api.tasks.bundling.Zip
 
 public class SdkToolsPlugin implements Plugin<Project> {
 
+    Project project
+
     @Override
     void apply(Project project) {
+        if (!project.equals(project.rootProject)) {
+            throw new RuntimeException("sdk-tools plugin must be applied to root project only")
+        }
 
-        File sdkRoot = new File(project.rootProject.buildDir, "sdk-tools")
+        this.project = project
+
+        // prepare folders per platforms
+        setupPlatform("linux")
+        setupPlatform("mac")
+        setupPlatform("win")
+    }
+
+    private void setupPlatform(String platformName) {
+        File root = new File(project.buildDir, platformName);
+
+        File sdkRoot = new File(root, "tools")
 
         // main task
-        Task packageTask = project.tasks.create("packageSdkTools")
+        Task packageTask = project.tasks.create("package${platformName.capitalize()}SdkTools")
 
-        Task cleanFolder = project.tasks.create("cleanSdkToolsFolder")
+        Task cleanFolder = project.tasks.create("clean${platformName.capitalize()}SdkToolsFolder")
         cleanFolder.doFirst {
             sdkRoot.deleteDir()
             sdkRoot.mkdirs()
         }
 
-        Task copyFiles = project.tasks.create("copySdkToolsFiles")
+        Task copyFiles = project.tasks.create("copy${platformName.capitalize()}SdkToolsFiles")
         copyFiles.mustRunAfter cleanFolder
 
-
-        Zip zipFiles = project.tasks.create("zipSdkToolsFolder", Zip)
+        Zip zipFiles = project.tasks.create("zip${platformName.capitalize()}SdkToolsFolder", Zip)
         zipFiles.from(sdkRoot)
-        zipFiles.into(new File(project.buildDir, "sdk-tools.zip"))
+        zipFiles.into(new File(root, "$platformName-tools.zip"))
         zipFiles.mustRunAfter copyFiles
 
-        packageTask.description = "Packages the SDK Tools"
-        packageTask.group = "build"
+        packageTask.description = "Packages the ${platformName.capitalize()} SDK Tools"
+        packageTask.group = "Android SDK"
         packageTask.dependsOn cleanFolder, copyFiles, zipFiles
 
-        // under this:
-        // - build task (depends on all the sub projects build task).
-        // - copy task (mustRunAfter build task, or after the sub project task?)
-        // - zip task.
+        final String nameCheck = "copy${platformName.capitalize()}SdkToolsFiles"
 
         project.afterEvaluate {
             List<Task> copyTasks = Lists.newArrayList()
+
+
             project.subprojects.each { p ->
                 NamedDomainObjectSet<Task> matches = p.tasks.matching { t ->
-                    "copySdkToolsFiles".equals(t.name)
+                    nameCheck.equals(t.name)
                 }
                 copyTasks.addAll(matches)
             }
 
             copyFiles.dependsOn copyTasks
         }
+
     }
 }
