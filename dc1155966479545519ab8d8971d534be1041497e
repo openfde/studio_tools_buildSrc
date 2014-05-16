@@ -22,6 +22,30 @@
       "revId": "dc1155966479545519ab8d8971d534be1041497e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dff7d045_4ce0875d",
+        "filename": "base/publish.gradle",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001414
+      },
+      "writtenOn": "2014-05-16T22:11:47Z",
+      "side": 0,
+      "message": "UploadArchives below is the one for external publication to MavenCentral.\n\nThe change in the other file adds publishlocal to all sub projects of swt and base which is what we need to build ADT.",
+      "parentUuid": "fffad42e_18b75d14",
+      "range": {
+        "startLine": 8,
+        "startChar": 5,
+        "endLine": 8,
+        "endChar": 17
+      },
+      "revId": "dc1155966479545519ab8d8971d534be1041497e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
