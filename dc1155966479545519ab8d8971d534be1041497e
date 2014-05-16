@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fffad42e_18b75d14",
+        "filename": "base/publish.gradle",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1010055
+      },
+      "writtenOn": "2014-05-16T21:44:28Z",
+      "side": 0,
+      "message": "no corresponding publishExternal or something for libraries that explicitly want to be published?",
+      "range": {
+        "startLine": 8,
+        "startChar": 5,
+        "endLine": 8,
+        "endChar": 17
+      },
+      "revId": "dc1155966479545519ab8d8971d534be1041497e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
