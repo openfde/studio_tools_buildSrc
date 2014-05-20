@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f440856_7289f6a7",
+        "filename": "src/main/groovy/com/android/tools/internal/sdk/base/MergeNoticesTask.groovy",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1010055
+      },
+      "writtenOn": "2014-05-20T17:33:25Z",
+      "side": 1,
+      "message": "It would be great if the list of notices were sorted properly somehow, maybe by the name of the dependency or something.",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "53de469947209ee5bc7a8563615aa2b5f45193e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
