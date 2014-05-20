@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.tools.internal.sdk.javalib
+package com.android.tools.internal.packaging
 
 import com.google.common.io.Files
 import org.gradle.api.DefaultTask

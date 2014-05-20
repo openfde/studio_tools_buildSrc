@@ -19,7 +19,6 @@ import com.android.tools.internal.BaseTask
 import com.google.common.base.Charsets
 import com.google.common.base.Joiner
 import com.google.common.collect.Lists
-import com.google.common.collect.Sets
 import com.google.common.io.Files
 import org.gradle.api.GradleException
 import org.gradle.api.artifacts.Configuration
@@ -32,41 +31,29 @@ import org.gradle.api.tasks.TaskAction
 
 class GatherNoticesTask extends BaseTask {
 
-    @OutputDirectory
-    File outputDir
 
     @InputFiles
     Collection<File> getInputFiles() {
         return project.configurations.compile.files
     }
 
+    @OutputDirectory
+    File noticeDir
     @InputDirectory
     File repoDir
 
     @TaskAction
     public void gatherNotices() {
-        File outDir = getOutputDir()
+        File outDir = getNoticeDir()
         outDir.deleteDir()
         outDir.mkdirs()
 
-        Set<ModuleVersionIdentifier> dependencyCache = Sets.newHashSet()
-
-        File fromFile = new File(project.projectDir, "NOTICE")
-        if (!fromFile.isFile()) {
-            throw new GradleException("Missing NOTICE for project: " + project.name)
-        }
-
-        // copy to the noticeDir folder, adding a header
-        File toFile = new File(outDir, "NOTICE_" + project.archivesBaseName + ".jar.txt")
-        copyNoticeAndAddHeader(fromFile, toFile, project.name + ".jar")
-
         Configuration configuration = project.configurations.compile
-        gatherFromConfiguration(configuration, dependencyCache, getRepoDir(), outDir)
+        gatherFromConfiguration(configuration, getRepoDir(), outDir)
     }
 
     private void gatherFromConfiguration(Configuration configuration,
-                                                Set<ModuleVersionIdentifier> dependencyCache,
-                                                File repoDir, File outDir) {
+                                         File repoDir, File outDir) {
         File toFile, fromFile
         Set<ResolvedArtifact> artifacts = configuration.resolvedConfiguration.resolvedArtifacts
 
@@ -85,27 +72,21 @@ class GatherNoticesTask extends BaseTask {
                     sb.append("SKIPPED (type = ${artifact.type})")
                 } else {
                     ModuleVersionIdentifier id = artifact.moduleVersion.id
-                    // manually look for the NOTICE file in the repo
-                    if (!dependencyCache.contains(id)) {
-                        dependencyCache.add(id)
 
-                        fromFile = new File(repoDir,
-                                id.group.replace('.', '/') +
-                                        '/' + id.name + '/' + id.version + '/NOTICE')
-                        if (!fromFile.isFile()) {
-                            sb.append("Error: Missing NOTICE file")
-                            throw new GradleException(
-                                    "Missing NOTICE file: " + fromFile.absolutePath)
-                        }
-
-                        toFile = new File(outDir, "NOTICE_" + artifact.file.name + ".txt")
-
-                        sb.append("${toFile.absolutePath}")
-
-                        copyNoticeAndAddHeader(fromFile, toFile, artifact.file.name)
-                    } else {
-                        sb.append("SKIPPED (already processed)")
+                    fromFile = new File(repoDir,
+                            id.group.replace('.', '/') +
+                                    '/' + id.name + '/' + id.version + '/NOTICE')
+                    if (!fromFile.isFile()) {
+                        sb.append("Error: Missing NOTICE file")
+                        throw new GradleException(
+                                "Missing NOTICE file: " + fromFile.absolutePath)
                     }
+
+                    toFile = new File(outDir, "NOTICE_" + artifact.file.name + ".txt")
+
+                    sb.append("${toFile.absolutePath}")
+
+                    copyNoticeAndAddHeader(fromFile, toFile, artifact.file.name)
                 }
             } finally {
                 logger.info(sb.toString())
