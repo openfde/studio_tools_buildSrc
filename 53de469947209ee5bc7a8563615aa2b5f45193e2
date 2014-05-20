@@ -22,6 +22,30 @@
       "revId": "53de469947209ee5bc7a8563615aa2b5f45193e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f1ab865_d551afe8",
+        "filename": "src/main/groovy/com/android/tools/internal/sdk/base/MergeNoticesTask.groovy",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001414
+      },
+      "writtenOn": "2014-05-20T17:41:42Z",
+      "side": 1,
+      "message": "the problem is that the output isn\u0027t a simple file -\u003e notice. it\u0027s files -\u003e notice so it\u0027s harder to sort.",
+      "parentUuid": "1f440856_7289f6a7",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "53de469947209ee5bc7a8563615aa2b5f45193e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
