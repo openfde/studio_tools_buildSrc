@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fbaacee_22a02f97",
+        "filename": "base/build.gradle",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1010055
+      },
+      "writtenOn": "2014-05-30T01:17:27Z",
+      "side": 1,
+      "message": "I\u0027m hoping that you won\u0027t tell me that this is a horrible hack :)",
+      "range": {
+        "startLine": 6,
+        "startChar": 16,
+        "endLine": 6,
+        "endChar": 26
+      },
+      "revId": "a133d8de7f76ba7c59e26a6da52bf10c77295bb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
