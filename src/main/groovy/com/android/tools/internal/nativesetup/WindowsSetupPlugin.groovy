@@ -17,6 +17,7 @@
 package com.android.tools.internal.nativesetup
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.nativebinaries.ProjectNativeComponent
 import org.gradle.nativebinaries.platform.Platform
 import org.gradle.nativebinaries.toolchain.Gcc
 import org.gradle.nativebinaries.toolchain.TargetPlatformConfiguration
@@ -102,14 +103,17 @@ class WindowsSetupPlugin implements Plugin<Project> {
         public WindResTask createTask(String taskName,
                 String rcPath,
                 String imageFolderPath,
-                String objName) {
+                ProjectNativeComponent nativeComponent) {
 
             WindResTask task = project.tasks.create(taskName, WindResTask)
 
             task.winResExe = project.file("$project.rootDir/../prebuilts/gcc/linux-x86/host/x86_64-w64-mingw32-4.8/bin/x86_64-w64-mingw32-windres")
             task.rcFile = project.file(rcPath)
             task.imageFolder = project.file(imageFolderPath)
-            task.objFile = project.file("$project.buildDir/windres/$objName")
+            task.objFile = project.file("$project.buildDir/windres/${nativeComponent.baseName}.o")
+
+            tasks."link${nativeComponent.baseName}Executable".source = project.files(task.objFile).asFileTree
+            tasks."link${nativeComponent.baseName}Executable".dependsOn task
 
             return task
         }
