@@ -1,0 +1,7 @@
+Code-Review+2: Siva Velusamy <vsiva@google.com>
+Verified+1: Xavier Ducrohet <xav@android.com>
+Submitted-by: Xavier Ducrohet <xav@android.com>
+Submitted-at: Tue, 01 Jul 2014 01:06:06 +0000
+Reviewed-on: https://android-review.googlesource.com/99813
+Project: platform/tools/buildSrc
+Branch: refs/heads/idea133
