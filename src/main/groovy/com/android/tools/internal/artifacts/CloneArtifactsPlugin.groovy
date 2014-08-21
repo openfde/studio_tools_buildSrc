@@ -23,8 +23,8 @@ import org.gradle.api.UnknownTaskException
 
 class CloneArtifactsPlugin implements Plugin<Project> {
 
-    final static String GRADLE_SNAPSHOT_REPO = 'http://repo.gradle.org/gradle/libs-snapshots-local';
-    final static String GRADLE_RELEASES_REPO = "http://repo.gradle.org/gradle/libs-releases-local";
+    final static String GRADLE_SNAPSHOT_REPO = 'https://repo.gradle.org/gradle/libs-snapshots-local';
+    final static String GRADLE_RELEASES_REPO = "https://repo.gradle.org/gradle/libs-releases-local";
 
     @Override
     void apply(Project project) {
