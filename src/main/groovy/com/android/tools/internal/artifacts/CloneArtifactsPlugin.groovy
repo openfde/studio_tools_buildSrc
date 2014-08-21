@@ -23,15 +23,15 @@ import org.gradle.api.UnknownTaskException
 
 class CloneArtifactsPlugin implements Plugin<Project> {
 
-    final static String GRADLE_SNAPSHOT_REPO = 'http://repo.gradle.org/gradle/libs-snapshots-local';
-    final static String GRADLE_RELEASES_REPO = "http://repo.gradle.org/gradle/libs-releases-local";
+    final static String GRADLE_SNAPSHOT_REPO = 'https://repo.gradle.org/gradle/libs-snapshots-local';
+    final static String GRADLE_RELEASES_REPO = "https://repo.gradle.org/gradle/libs-releases-local";
 
     @Override
     void apply(Project project) {
         // put some tasks on the project.
         Task cloneArtifacts = project.tasks.create("cloneArtifacts")
         cloneArtifacts.setDescription("Clone dependencies")
-
+/*
         Task setupTask = project.tasks.create("setupMaven")
         setupTask << {
             project.repositories {
@@ -42,7 +42,7 @@ class CloneArtifactsPlugin implements Plugin<Project> {
         }
 
         cloneArtifacts.dependsOn setupTask
-
+*/
         // if this is the top project.
         if (project.rootProject == project) {
             def extension = project.extensions.create('cloneArtifacts', CloneArtifactsExtension)
@@ -52,7 +52,7 @@ class CloneArtifactsPlugin implements Plugin<Project> {
             downloadArtifactsTask.project = project
             downloadArtifactsTask.conventionMapping.repository =  { project.file(extension.repository) }
 
-            downloadArtifactsTask.dependsOn setupTask
+            //downloadArtifactsTask.dependsOn setupTask
             cloneArtifacts.dependsOn downloadArtifactsTask
 
             project.afterEvaluate {
