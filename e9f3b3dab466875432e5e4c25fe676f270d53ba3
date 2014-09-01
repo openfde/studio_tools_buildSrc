@@ -1,0 +1,8 @@
+Code-Review+2: Siva Velusamy <vsiva@google.com>
+Code-Review+2: David Turner <digit@android.com>
+Verified+1: David Turner <digit@android.com>
+Submitted-by: David Turner <digit@android.com>
+Submitted-at: Mon, 01 Sep 2014 15:32:22 +0000
+Reviewed-on: https://android-review.googlesource.com/106091
+Project: platform/tools/buildSrc
+Branch: refs/heads/idea133
