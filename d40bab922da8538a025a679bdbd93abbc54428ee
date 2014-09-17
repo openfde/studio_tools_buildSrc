@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "300d83bc_2a6dbf3d",
+        "filename": "base/build.gradle",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001414
+      },
+      "writtenOn": "2014-09-17T00:30:25Z",
+      "side": 1,
+      "message": "are you sure this works? Isn\u0027t this a configuration step that\u0027ll happen every time the project is evaluated?\n\nWhen we talked I meant to put it in the cloneArtifact @TaskAction method",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 5
+      },
+      "revId": "d40bab922da8538a025a679bdbd93abbc54428ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
