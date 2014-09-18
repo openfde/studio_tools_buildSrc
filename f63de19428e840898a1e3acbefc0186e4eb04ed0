@@ -1,0 +1,7 @@
+Verified+1: Jerome Dochez <jedo@google.com>
+Code-Review+2: Xavier Ducrohet <xav@android.com>
+Submitted-by: Jerome Dochez <jedo@google.com>
+Submitted-at: Thu, 18 Sep 2014 18:35:55 +0000
+Reviewed-on: https://android-review.googlesource.com/107876
+Project: platform/tools/buildSrc
+Branch: refs/heads/idea133
