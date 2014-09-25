@@ -1,0 +1,7 @@
+Code-Review+2: Xavier Ducrohet <xav@android.com>
+Verified+1: Jerome Dochez <jedo@google.com>
+Submitted-by: Jerome Dochez <jedo@google.com>
+Submitted-at: Thu, 25 Sep 2014 23:35:55 +0000
+Reviewed-on: https://android-review.googlesource.com/108975
+Project: platform/tools/buildSrc
+Branch: refs/heads/idea133-milestone
