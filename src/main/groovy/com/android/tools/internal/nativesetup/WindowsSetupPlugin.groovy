@@ -17,7 +17,11 @@
 package com.android.tools.internal.nativesetup
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+<<<<<<< HEAD   (7e7bff Provide an uploadLocal for local publish of gradle plugin. a)
 import org.gradle.nativeplatform.toolchain.Gcc
+=======
+import org.gradle.nativebinaries.toolchain.Gcc
+>>>>>>> BRANCH (91e111 Fix windows toolchain config.)
 /**
  */
 class WindowsSetupPlugin implements Plugin<Project> {
@@ -39,18 +43,18 @@ class WindowsSetupPlugin implements Plugin<Project> {
 
                     target("windows") {
                         cppCompiler.executable =  'x86_64-w64-mingw32-g++'
-                        cppCompiler.withArguments {
-                            '-DUSE_MINGW -D__STDC_FORMAT_MACROS -D__STDC_CONSTANT_MACROS -D__USE_MINGW_ANSI_STDIO -m32'
+                        cppCompiler.withArguments { args ->
+                            args.addAll '-DUSE_MINGW', '-D__STDC_FORMAT_MACROS', '-D__STDC_CONSTANT_MACROS', '-D__USE_MINGW_ANSI_STDIO', '-m32'
                         }
 
                         cCompiler.executable = 'x86_64-w64-mingw32-gcc'
-                        cCompiler.withArguments {
-                            '-DUSE_MINGW -D__STDC_FORMAT_MACROS -D__STDC_CONSTANT_MACROS -D__USE_MINGW_ANSI_STDIO -m32'
+                        cCompiler.withArguments { args ->
+                            args.addAll '-DUSE_MINGW', '-D__STDC_FORMAT_MACROS', '-D__STDC_CONSTANT_MACROS', '-D__USE_MINGW_ANSI_STDIO', '-m32'
                         }
 
                         linker.executable = 'x86_64-w64-mingw32-g++'
-                        linker.withArguments {
-                            '-m32'
+                        linker.withArguments { args ->
+                            args << '-m32'
                         }
                         assembler.executable = 'x86_64-w64-mingw32-as'
                         staticLibArchiver.executable = 'x86_64-w64-mingw32-ar'
