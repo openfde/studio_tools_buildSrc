@@ -1,0 +1,7 @@
+Code-Review+2: Xavier Ducrohet <xav@android.com>
+Verified+1: Raymond Chiu <chiur@google.com>
+Submitted-by: Raymond Chiu <chiur@google.com>
+Submitted-at: Wed, 12 Nov 2014 00:43:17 +0000
+Reviewed-on: https://android-review.googlesource.com/113875
+Project: platform/tools/buildSrc
+Branch: refs/heads/studio-1.0-dev
