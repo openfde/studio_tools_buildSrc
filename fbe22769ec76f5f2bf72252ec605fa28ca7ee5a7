@@ -1,0 +1,7 @@
+Code-Review+2: David Herman <davidherman@google.com>
+Verified+1: David Herman <davidherman@google.com>
+Submitted-by: Xavier Ducrohet <xav@android.com>
+Submitted-at: Fri, 14 Nov 2014 00:15:28 +0000
+Reviewed-on: https://android-review.googlesource.com/113670
+Project: platform/tools/buildSrc
+Branch: refs/heads/studio-1.0-dev
