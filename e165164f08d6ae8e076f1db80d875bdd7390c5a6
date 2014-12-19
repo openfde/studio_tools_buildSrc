@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6102d48e_ac678790",
+        "filename": "base/javadoc.gradle",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001414
+      },
+      "writtenOn": "2014-12-19T17:13:11Z",
+      "side": 1,
+      "message": "wait, where is that coming from? maybe comment it (I don\u0027t remember myself)",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "e165164f08d6ae8e076f1db80d875bdd7390c5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
