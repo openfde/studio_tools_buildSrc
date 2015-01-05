@@ -1,0 +1,7 @@
+Code-Review+2: Jerome Dochez <jedo@google.com>
+Verified+1: Michal Bendowski <bendowski@google.com>
+Submitted-by: Michal Bendowski <bendowski@google.com>
+Submitted-at: Mon, 05 Jan 2015 17:48:37 +0000
+Reviewed-on: https://android-review.googlesource.com/120573
+Project: platform/tools/buildSrc
+Branch: refs/heads/studio-1.1-dev
