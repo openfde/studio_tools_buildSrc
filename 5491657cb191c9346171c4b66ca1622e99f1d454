@@ -1,0 +1,8 @@
+Code-Review+1: Michal Bendowski <bendowski@google.com>
+Verified+1: Michal Bendowski <bendowski@google.com>
+Code-Review+2: Xavier Ducrohet <xav@google.com>
+Submitted-by: Xavier Ducrohet <xav@google.com>
+Submitted-at: Mon, 26 Jan 2015 22:14:49 +0000
+Reviewed-on: https://android-review.googlesource.com/124771
+Project: platform/tools/buildSrc
+Branch: refs/heads/studio-1.1-dev
