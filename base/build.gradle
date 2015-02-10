@@ -30,7 +30,10 @@ cloneArtifacts {
 if (System.env.USE_EXTERNAL_REPO != null) {
   allprojects {
     repositories {
+<<<<<<< HEAD   (7b8a3d Update Gradle plugin to 1.0.1 automerge: 817b7d6 automerge: )
         maven { url = uri(rootProject.cloneArtifacts.repository) }
+=======
+>>>>>>> BRANCH (18f88a added support for bintray deployment.)
         jcenter()
         maven { url 'https://repo.gradle.org/gradle/libs-snapshots-local' }
         maven { url 'https://repo.gradle.org/gradle/libs-releases-local' }
