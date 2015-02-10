@@ -17,6 +17,10 @@
 package com.android.tools.internal.nativesetup
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+<<<<<<< HEAD   (9ccb0e remove automatic maven publication as it is unstable. autome)
+=======
+import org.gradle.nativeplatform.platform.Platform
+>>>>>>> BRANCH (112e57 Use gradle 2.2-20140904223451+0000)
 import org.gradle.nativeplatform.toolchain.Gcc
 /**
  */
