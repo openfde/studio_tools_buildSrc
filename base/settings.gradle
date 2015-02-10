@@ -30,9 +30,13 @@ include ':base:builder'
 include ':base:gradle-model'
 include ':base:gradle-core'
 include ':base:gradle'
+<<<<<<< HEAD   (80d3e0 Update version for base and gradle. automerge: fcab4ee autom)
 include ':base:integration-test'
 include ':base:project-test-lib'
 include ':base:project-test'
+=======
+include ':base:project-test-lib'
+>>>>>>> BRANCH (96344e Update change in settings.gradle)
 
 include ':base:templates'
 
@@ -54,9 +58,13 @@ project(':base:docs'            ).projectDir = new File(rootDir, 'base/build-sys
 project(':base:manifest-merger' ).projectDir = new File(rootDir, 'base/build-system/manifest-merger')
 project(':base:gradle-core'     ).projectDir = new File(rootDir, 'base/build-system/gradle-core')
 project(':base:gradle'          ).projectDir = new File(rootDir, 'base/build-system/gradle')
+<<<<<<< HEAD   (80d3e0 Update version for base and gradle. automerge: fcab4ee autom)
 project(':base:integration-test').projectDir = new File(rootDir, 'base/build-system/integration-test')
 project(':base:project-test-lib').projectDir = new File(rootDir, 'base/build-system/project-test-lib')
 project(':base:project-test'    ).projectDir = new File(rootDir, 'base/build-system/project-test')
+=======
+project(':base:project-test-lib').projectDir = new File(rootDir, 'base/build-system/project-test-lib')
+>>>>>>> BRANCH (96344e Update change in settings.gradle)
 
 
 include ':swt:chimpchat'
