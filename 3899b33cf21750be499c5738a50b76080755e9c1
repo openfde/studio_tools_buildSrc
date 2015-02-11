@@ -1,0 +1,7 @@
+Code-Review+2: Denis Zhdanov <deniszhdanov@google.com>
+Verified+1: Denis Zhdanov <deniszhdanov@google.com>
+Submitted-by: Denis Zhdanov <deniszhdanov@google.com>
+Submitted-at: Wed, 11 Feb 2015 13:56:19 +0000
+Reviewed-on: https://android-review.googlesource.com/131054
+Project: platform/tools/buildSrc
+Branch: refs/heads/studio-1.2-dev
