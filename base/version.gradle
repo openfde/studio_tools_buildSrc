@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (8e3407 Merge commit '5f76f81' into conflict)
 project.ext.baseVersion = '24.1.0-rc4'
 project.ext.buildVersion = '1.1.0-rc4'
 
@@ -5,3 +6,7 @@ project.ext.buildVersion = '1.1.0-rc4'
 // i.e. it should be incremented from N to N+1 only when the api is changed in a way that existing
 // plugin v.N clients will be unable to work with v.N+1
 project.ext.apiVersion = 0
+=======
+project.ext.baseVersion = '24.1.0'
+project.ext.buildVersion = '1.1.0'
+>>>>>>> BRANCH (d10e30 updated to 1.1.0)
