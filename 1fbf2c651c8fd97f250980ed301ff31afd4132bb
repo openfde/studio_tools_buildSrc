@@ -1,0 +1,7 @@
+Code-Review+2: Jerome Dochez <jedo@google.com>
+Verified+1: Jerome Dochez <jedo@google.com>
+Submitted-by: Jerome Dochez <jedo@google.com>
+Submitted-at: Fri, 20 Feb 2015 01:09:58 +0000
+Reviewed-on: https://android-review.googlesource.com/133790
+Project: platform/tools/buildSrc
+Branch: refs/heads/studio-1.2-dev
