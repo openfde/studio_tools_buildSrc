@@ -34,6 +34,8 @@ include ':base:gradle-experimental'
 include ':base:integration-test'
 include ':base:project-test-lib'
 include ':base:project-test'
+include ':base:experimental-wiring'
+include ':base:annotation-processor'
 
 include ':base:templates'
 
@@ -59,7 +61,8 @@ project(':base:gradle-experimental').projectDir = new File(rootDir, 'base/build-
 project(':base:integration-test'   ).projectDir = new File(rootDir, 'base/build-system/integration-test')
 project(':base:project-test-lib'   ).projectDir = new File(rootDir, 'base/build-system/project-test-lib')
 project(':base:project-test'       ).projectDir = new File(rootDir, 'base/build-system/project-test')
-
+project(':base:experimental-wiring').projectDir = new File(rootDir, 'base/build-system/experimental-wiring')
+project(':base:annotation-processor').projectDir = new File(rootDir, 'base/build-system/annotation-processor')
 
 include ':swt:chimpchat'
 include ':swt:ddms'
