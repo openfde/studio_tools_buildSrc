@@ -16,6 +16,24 @@
       "revId": "59ecafb69f13d91b57cfd1e705236206823aba37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23b8f2d3_1c4d394e",
+        "filename": "base/version.gradle",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1057413
+      },
+      "writtenOn": "2015-04-01T16:03:14Z",
+      "side": 1,
+      "message": "Actually, what exactly is this? Target gradle version? Which version do we want to use in the 1.3 branch?",
+      "parentUuid": "c3c8f677_00830706",
+      "revId": "59ecafb69f13d91b57cfd1e705236206823aba37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
