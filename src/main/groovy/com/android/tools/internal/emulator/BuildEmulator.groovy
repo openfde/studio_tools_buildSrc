@@ -44,12 +44,26 @@ class BuildEmulator extends DefaultTask {
     @TaskAction
     void build() {
 
+        String qemu2_command = windows? "$project.projectDir/android/scripts/build-qemu-android.sh --target=arm64,mips64,x86_64 --host=windows-x86,windows-x86_64 --verbose" :
+                "$project.projectDir/android/scripts/build-qemu-android.sh --target=arm64,mips64,x86_64 --verbose"
+
+        String mesa_command = windows? "$project.projectDir/android/scripts/build-mesa.sh --host=windows-x86,windows-x86_64 --verbose" :
+                "$project.projectDir/android/scripts/build-mesa.sh --host=linux-x86,linux-x86_64 --verbose"
+
         String command = windows ?
                 "$project.projectDir/android-rebuild.sh --verbose --mingw --out-dir=$output" :
                 "$project.projectDir/android-rebuild.sh --verbose --out-dir=$output"
 
         StringBuilder stdout = new StringBuilder()
         StringBuilder stderr = new StringBuilder()
+
+        Process qemu2_p = qemu2_command.execute()
+        qemu2_p.consumeProcessOutput(stdout, stderr)
+        int qemu2_result = qemu2_p.waitFor()
+
+        Process mesa_p = mesa_command.execute()
+        mesa_p.consumeProcessOutput(stdout, stderr)
+        int mesa_result = mesa_p.waitFor()
 
         Process p = command.execute()
         p.consumeProcessOutput(stdout, stderr)
