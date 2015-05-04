@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "105fb6fa_b843ee73",
+        "filename": "src/main/groovy/com/android/tools/internal/emulator/BuildEmulator.groovy",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1010055
+      },
+      "writtenOn": "2015-05-04T17:38:42Z",
+      "side": 1,
+      "message": "you could probably simplify with:\n\nmesa_command \u003d \"$project.projectDir/android/scripts/build-mesa.sh --verbose --host\u003d\" + (windows ? \"windows-x86,windows-x86-64\" : \"linux-x86,linux-x86_64\")",
+      "range": {
+        "startLine": 50,
+        "startChar": 30,
+        "endLine": 50,
+        "endChar": 37
+      },
+      "revId": "e2639ffe542489beba7546243b6d3b64e44b6cf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
