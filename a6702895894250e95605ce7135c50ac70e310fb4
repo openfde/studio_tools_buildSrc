@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "796d40b3_f6c57e7f",
+        "filename": "src/fromGradle/groovy/org/gradle/build/docs/dsl/docbook/PropertyDetailRenderer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1041553
+      },
+      "writtenOn": "2015-06-15T15:36:19Z",
+      "side": 1,
+      "message": "please add a comment explaining why this is being turned off.",
+      "revId": "a6702895894250e95605ce7135c50ac70e310fb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
