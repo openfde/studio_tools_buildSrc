@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7942a031_4ee5d39e",
+        "filename": "base/version.gradle",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001414
+      },
+      "writtenOn": "2015-06-17T18:10:18Z",
+      "side": 1,
+      "message": "you need to update to 24.4.0-alpha1 as well.",
+      "range": {
+        "startLine": 1,
+        "startChar": 30,
+        "endLine": 1,
+        "endChar": 39
+      },
+      "revId": "5dd6b201d300f456fbb9c775943d9ae56b16706b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
