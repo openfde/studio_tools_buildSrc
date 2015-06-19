@@ -20,6 +20,21 @@ allprojects { subproject ->
         // Some projects won't have all of these tasks, so need to use findByName.
         buildTasks.each { subproject.tasks.findByName(it)?.dependsOn(checkJavaVersionTask) }
     }
+
+    // This is only possible if running with JAVA_FOR_TESTS=1.8 or similar. We need to do this, because findbugs only works
+    // under Java 7+.
+    if (!System.getProperty('java.version').startsWith("1.6")) {
+      // It doesn't work for some projects...
+      if (subproject.path.startsWith(":external") || subproject.path in [":sdk:annotations"]) return
+
+      apply plugin: 'findbugs'
+      tasks.withType(FindBugs) {
+          reports {
+              xml.enabled = false
+              html.enabled = true
+          }
+       }
+    }
 }
 
 // artifact cloning destinations
