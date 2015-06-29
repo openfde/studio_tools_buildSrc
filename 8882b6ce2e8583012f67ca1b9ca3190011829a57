@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "132185e2_eb3fed8f",
+        "filename": "src/main/groovy/com/android/tools/internal/license/ReportTask.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001414
+      },
+      "writtenOn": "2015-06-29T21:53:43Z",
+      "side": 1,
+      "message": "fixed in next cl",
+      "parentUuid": "73f6419f_0e29ab93",
+      "revId": "8882b6ce2e8583012f67ca1b9ca3190011829a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53277df4_6dbf91fe",
         "filename": "src/main/groovy/com/android/tools/internal/license/ReportTask.java",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "53277df4_cd7b1d33",
+        "filename": "src/main/groovy/com/android/tools/internal/license/ReportTask.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001414
+      },
+      "writtenOn": "2015-06-29T21:53:43Z",
+      "side": 1,
+      "message": "Yeah I fixed this in the next CL.",
+      "parentUuid": "53277df4_6dbf91fe",
+      "revId": "8882b6ce2e8583012f67ca1b9ca3190011829a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "332a09c0_ac106b56",
         "filename": "src/main/groovy/com/android/tools/internal/license/ReportTask.java",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2015-06-29T21:25:56Z",
       "side": 1,
       "message": "why not tab \\t ? this gives a chance to alignment at least.",
+      "revId": "8882b6ce2e8583012f67ca1b9ca3190011829a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73f6419f_11e1cc12",
+        "filename": "src/main/groovy/com/android/tools/internal/license/ReportTask.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001414
+      },
+      "writtenOn": "2015-06-29T21:53:43Z",
+      "side": 1,
+      "message": "Actually I want to align on the beginning of the text, excluding \"\u003e\"",
+      "parentUuid": "332a09c0_ac106b56",
       "revId": "8882b6ce2e8583012f67ca1b9ca3190011829a57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
