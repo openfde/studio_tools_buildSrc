@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73f6419f_0e29ab93",
+        "filename": "src/main/groovy/com/android/tools/internal/license/ReportTask.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1041553
+      },
+      "writtenOn": "2015-06-29T21:25:56Z",
+      "side": 1,
+      "message": "nit: extra line",
+      "revId": "8882b6ce2e8583012f67ca1b9ca3190011829a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53277df4_6dbf91fe",
+        "filename": "src/main/groovy/com/android/tools/internal/license/ReportTask.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1041553
+      },
+      "writtenOn": "2015-06-29T21:25:56Z",
+      "side": 1,
+      "message": "can\u0027t you get into a case when no parents define the license and you will spin forever ?",
+      "revId": "8882b6ce2e8583012f67ca1b9ca3190011829a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "332a09c0_ac106b56",
+        "filename": "src/main/groovy/com/android/tools/internal/license/ReportTask.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1041553
+      },
+      "writtenOn": "2015-06-29T21:25:56Z",
+      "side": 1,
+      "message": "why not tab \\t ? this gives a chance to alignment at least.",
+      "revId": "8882b6ce2e8583012f67ca1b9ca3190011829a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53277df4_0d3d35ee",
+        "filename": "src/main/java/com/android/tools/internal/artifacts/PomHandler.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1041553
+      },
+      "writtenOn": "2015-06-29T21:25:56Z",
+      "side": 1,
+      "message": "rename to getArtifactId() ?",
+      "revId": "8882b6ce2e8583012f67ca1b9ca3190011829a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
