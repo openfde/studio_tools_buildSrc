@@ -121,6 +121,24 @@
       "revId": "8882b6ce2e8583012f67ca1b9ca3190011829a57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73f6419f_f1e9a0f7",
+        "filename": "src/main/java/com/android/tools/internal/artifacts/PomHandler.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001414
+      },
+      "writtenOn": "2015-06-29T21:54:36Z",
+      "side": 1,
+      "message": "sure. Next CL.",
+      "parentUuid": "53277df4_0d3d35ee",
+      "revId": "8882b6ce2e8583012f67ca1b9ca3190011829a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
