@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53277df4_5eb23504",
+        "filename": "src/main/groovy/com/android/tools/internal/license/ReportTask.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1056183
+      },
+      "writtenOn": "2015-06-30T00:50:10Z",
+      "side": 1,
+      "message": "Could use guava\u0027s MultiMap.",
+      "range": {
+        "startLine": 79,
+        "startChar": 45,
+        "endLine": 79,
+        "endChar": 52
+      },
+      "revId": "37cf50511e90760bce9d24636503209f6e7a1e4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
