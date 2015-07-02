@@ -1,11 +1,12 @@
 apply plugin: 'clone-artifacts'
 
 // Currently, the minimum requirement to run Android SDK tools is Java 1.6
-// So make sure that we are compiling with 1.6
 task('checkJavaVersion') << {
-    def jvmVersion = System.getProperty('java.version')
-    def requiredVersion = System.getenv('JAVA_FOR_TESTS') ?: '1.6'
-    if (!jvmVersion.startsWith(requiredVersion)) {
+    def version = System.getProperty('java.version').tokenize('.');
+    def jvmVersion = Float.parseFloat(version[0] + "." + version[1]);
+
+    def requiredVersion = Float.parseFloat(System.getenv('JAVA_FOR_TESTS') ?: '1.6');
+    if (jvmVersion < requiredVersion) {
         throw new RuntimeException("Tools need to be compiled with Java $requiredVersion, you are using Java $jvmVersion.")
     }
 }
