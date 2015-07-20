@@ -22,6 +22,30 @@
       "revId": "3cdc2216b765fc7b935d706cdf84d1f4a03274c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d11fe41_5af5d579",
+        "filename": "src/main/groovy/com/android/tools/internal/PresubmitRunner.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1056183
+      },
+      "writtenOn": "2015-07-20T22:30:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d83d4aa0_71e272c4",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 35
+      },
+      "revId": "3cdc2216b765fc7b935d706cdf84d1f4a03274c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
