@@ -1,0 +1,7 @@
+Code-Review+2: Xavier Ducrohet <xav@google.com>
+Verified+1: Xavier Ducrohet <xav@google.com>
+Submitted-by: Xavier Ducrohet <xav@google.com>
+Submitted-at: Thu, 30 Jul 2015 22:17:29 +0000
+Reviewed-on: https://android-review.googlesource.com/162472
+Project: platform/tools/buildSrc
+Branch: refs/heads/studio-1.4-dev
