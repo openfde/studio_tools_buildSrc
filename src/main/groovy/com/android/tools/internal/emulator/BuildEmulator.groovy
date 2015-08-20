@@ -40,6 +40,8 @@ class BuildEmulator extends DefaultTask {
     }
 
     boolean windows = false
+    String revision = "X.Y.Z"
+
 
     @TaskAction
     void build() {
@@ -48,8 +50,8 @@ class BuildEmulator extends DefaultTask {
         String qemu2_command = "$project.projectDir/android/scripts/build-qemu-android.sh --verbose --force --target=arm64,mips64,x86_64 " + (windows? "--host=windows-x86,windows-x86_64" : "")
 
         String command = windows ?
-                "$project.projectDir/android-rebuild.sh --verbose --mingw --out-dir=$output" :
-                "$project.projectDir/android-rebuild.sh --verbose --out-dir=$output"
+                "$project.projectDir/android-rebuild.sh --verbose --mingw --out-dir=$output --sdk-revision=$revision" :
+                "$project.projectDir/android-rebuild.sh --verbose --out-dir=$output --sdk-revision=$revision"
 
         StringBuilder stdout = new StringBuilder()
         StringBuilder stderr = new StringBuilder()
