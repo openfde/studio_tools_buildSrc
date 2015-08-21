@@ -1,0 +1,7 @@
+Code-Review+2: Chris Warrington <cmw@google.com>
+Verified+1: Konstantinos Menychtas <kmenychtas@google.com>
+Submitted-by: Konstantinos Menychtas <kmenychtas@google.com>
+Submitted-at: Fri, 21 Aug 2015 07:00:08 +0000
+Reviewed-on: https://android-review.googlesource.com/167836
+Project: platform/tools/buildSrc
+Branch: refs/heads/studio-1.4-dev
