@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36892e3b_b6ea8999",
+        "filename": "src/main/groovy/com/android/tools/internal/emulator/BuildEmulator.groovy",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2015-11-06T17:47:16Z",
+      "side": 0,
+      "message": "these two are also not belong here anymore",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 53
+      },
+      "revId": "183b5d8d457473046c9b7ff828526fc3f5cf27b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
