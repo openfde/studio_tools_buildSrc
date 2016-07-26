@@ -1,37 +1,3 @@
-apply plugin: 'clone-artifacts'
-
-// Currently, the minimum requirement to run Android SDK tools is Java 1.6
-// So make sure that we are compiling with 1.6
-task('checkJavaVersion') << {
-    def jvmVersion = System.getProperty('java.version')
-    def requiredVersion = System.getenv('JAVA_FOR_TESTS') ?: '1.6'
-    if (!jvmVersion.startsWith(requiredVersion)) {
-        throw new RuntimeException("Tools need to be compiled with Java $requiredVersion, you are using Java $jvmVersion.")
-    }
-}
-final def checkJavaVersionTask = tasks['checkJavaVersion']
-
-allprojects { subproject ->
-    tasks.withType(JavaForkOptions) {
-        // Prevent forked processes from stealing focus (on MacOS at least)
-        jvmArgs '-Djava.awt.headless=true'
-    }
-
-    afterEvaluate {
-        // Only check if we are doing build type tasks. Things like dependency listing
-        // should still work with a "wrong" java version.
-        final def buildTasks = ['build', 'compileJava', 'compileGroovy', 'classes', 'assemble', 'javadoc', 'groovydoc', 'check']
-        // Task.doFirst does not run if the task has no work to do. Need to be more aggressive than that.
-        // Some projects won't have all of these tasks, so need to use findByName.
-        buildTasks.each { subproject.tasks.findByName(it)?.dependsOn(checkJavaVersionTask) }
-    }
-}
-
-// artifact cloning destinations
-cloneArtifacts {
-    repository = "$rootDir/../prebuilts/tools/common/m2/repository"
-}
-
 if (System.env.USE_EXTERNAL_REPO != null) {
   allprojects {
     repositories {
@@ -111,22 +77,9 @@ subprojects { project ->
     }
 }
 
-task setupGradleInIde << {
-    File dir = gradle.gradleHomeDir
-    File gradleDistLink = new File(project.ext.androidHostOut, "gradle-dist-link")
-    if (gradleDistLink.exists()) {
-        gradleDistLink.delete()
-    }
-    String link = dir.path.substring(project.ext.androidHostOut.path.length() + 1)
-    String command = "ln -s $link ${gradleDistLink.path}"
-    command.execute()
-}
-
 // basic task for custom distribution of project should the build server.
 task dist << {
 }
-
-apply plugin: 'offline-repo'
 
 task clean << {
   delete 'build'
@@ -138,15 +91,3 @@ task clean << {
   }
 }
 apply plugin: 'presubmit-runner'
-// Task for initializing a fresh repo.
-task init {
-  dependsOn prepareRepo
-  dependsOn setupGradleInIde
-  dependsOn copyGradleProperty
-  dependsOn tasks.findByPath(':base:builder:generateVersionConstantsJava')
-}
-
-// The hierarchy viewer tests require loading SWT jar files.
-// That fails with the error saying "can't load 32 bit library on 64 bit JVM
-// Disable these tests from running until that is fixed
-tasks.findByPath(':swt:hierarchyviewer2lib:test').enabled = false
