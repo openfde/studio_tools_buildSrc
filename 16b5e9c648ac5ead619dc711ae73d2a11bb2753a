@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fc240697_0522d2c1",
+        "filename": "base/settings-emu-only.gradle",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1055888
+      },
+      "writtenOn": "2016-10-14T19:02:51Z",
+      "side": 1,
+      "message": "emulator, since it\u0027s native code and the result is consumed by you only.",
+      "parentUuid": "fc240697_a549fe8c",
+      "range": {
+        "startLine": 5,
+        "startChar": 82,
+        "endLine": 5,
+        "endChar": 90
+      },
+      "revId": "16b5e9c648ac5ead619dc711ae73d2a11bb2753a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc240697_457a0aae",
         "filename": "src/main/groovy/com/android/tools/internal/sdk/base/SdkToolsPlugin.groovy",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-10-14T19:01:19Z",
       "side": 1,
       "message": "why two *",
+      "range": {
+        "startLine": 82,
+        "startChar": 42,
+        "endLine": 82,
+        "endChar": 47
+      },
+      "revId": "16b5e9c648ac5ead619dc711ae73d2a11bb2753a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc240697_e53cd6e4",
+        "filename": "src/main/groovy/com/android/tools/internal/sdk/base/SdkToolsPlugin.groovy",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1055888
+      },
+      "writtenOn": "2016-10-14T19:02:51Z",
+      "side": 1,
+      "message": "That recursively includes everything underneath.",
+      "parentUuid": "fc240697_457a0aae",
       "range": {
         "startLine": 82,
         "startChar": 42,
