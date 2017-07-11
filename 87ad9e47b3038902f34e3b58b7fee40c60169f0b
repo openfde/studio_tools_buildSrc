@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aab2756b_d2614500",
+        "filename": "src/main/groovy/com/android/tools/internal/nativesetup/NativeSetupPlugin.groovy",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2017-07-11T21:15:55Z",
+      "side": 1,
+      "message": "change this as well ? we dont support  i386 for osx either",
+      "range": {
+        "startLine": 38,
+        "startChar": 34,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "revId": "87ad9e47b3038902f34e3b58b7fee40c60169f0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
