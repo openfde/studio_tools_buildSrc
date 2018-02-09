@@ -43,7 +43,7 @@ class NativeSetupPlugin implements Plugin<Project> {
                 if (os.startsWith("Mac OS")) {
                     hostClang(Clang)
                 } else if (os.startsWith("Linux")) {
-                    hostGcc(Gcc)
+                    hostClang(Clang)
                 }
             }
         }
