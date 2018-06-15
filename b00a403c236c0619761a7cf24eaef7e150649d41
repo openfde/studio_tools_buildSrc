@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "429cb9d8_4134db79",
+        "filename": "src/main/groovy/com/android/tools/internal/sdk/base/SdkEmulatorPlugin.groovy",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2018-06-15T18:57:29Z",
+      "side": 1,
+      "message": "(nit) no tabs.",
+      "revId": "b00a403c236c0619761a7cf24eaef7e150649d41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
