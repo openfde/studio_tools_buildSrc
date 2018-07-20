@@ -60,6 +60,7 @@ public class SdkEmulatorPlugin extends BaseSdkPlugin implements Plugin<Project> 
 
         File sdkRoot = new File(root, "emulator")
         File sdkDebugRoot = new File(root, "emulator.debug")
+        File sdkCoverageRoot = new File(root, "emulator.coverage")
 
         Task makeTask = project.tasks.create("make${platformName.capitalize()}Sdk")
 
@@ -69,6 +70,8 @@ public class SdkEmulatorPlugin extends BaseSdkPlugin implements Plugin<Project> 
             sdkRoot.mkdirs()
             sdkDebugRoot.deleteDir()
             sdkDebugRoot.mkdirs()
+            sdkCoverageRoot.deleteDir()
+            sdkCoverageRoot.mkdirs()
         }
 
         final String copyTaskName = "copy${platformName.capitalize()}SdkToolsFiles"
@@ -78,6 +81,11 @@ public class SdkEmulatorPlugin extends BaseSdkPlugin implements Plugin<Project> 
         copyFiles.noticeFile = new File(sdkRoot, "NOTICE.txt")
         copyFiles.noticeTaskNames = noticeTaskNames
         copyFiles.mustRunAfter cleanFolder
+
+        Task copyCodeCoverage = project.tasks.create("copyBuild${platformName.capitalize()}CodeCoverage", Copy)
+        copyCodeCoverage.from(sdkCoverageRoot).include("code-coverage.zip")
+        copyCodeCoverage.destinationDir = project.ext.androidHostDist
+        copyCodeCoverage.mustRunAfter copyFiles
 
         Task copyBuildInfo = project.tasks.create("copyBuild${platformName.capitalize()}Info", Copy)
         copyBuildInfo.from(sdkRoot).include("android-info.txt")
@@ -111,7 +119,7 @@ public class SdkEmulatorPlugin extends BaseSdkPlugin implements Plugin<Project> 
 
         makeTask.description = "Packages the ${platformName.capitalize()} emulator"
         makeTask.group = "Android SDK"
-        makeTask.dependsOn cleanFolder, copyFiles, zipFiles, zipDebugFiles, copyBuildInfo
+        makeTask.dependsOn cleanFolder, copyFiles, zipFiles, zipDebugFiles, copyBuildInfo, copyCodeCoverage
         project.afterEvaluate {
             List<Task> copyTasks = Lists.newArrayList()
 
