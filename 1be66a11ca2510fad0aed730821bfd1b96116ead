@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebcc27ad_7baa0c13",
+        "filename": "src/main/groovy/com/android/tools/internal/sdk/base/SdkEmulatorPlugin.groovy",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1074960
+      },
+      "writtenOn": "2018-07-23T22:03:37Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 98,
+        "startChar": 46,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "1be66a11ca2510fad0aed730821bfd1b96116ead",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec2769d_f06b969c",
+        "filename": "src/main/groovy/com/android/tools/internal/sdk/base/SdkEmulatorPlugin.groovy",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1074960
+      },
+      "writtenOn": "2018-07-23T22:03:37Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 98,
+        "startChar": 11,
+        "endLine": 98,
+        "endChar": 14
+      },
+      "revId": "1be66a11ca2510fad0aed730821bfd1b96116ead",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
