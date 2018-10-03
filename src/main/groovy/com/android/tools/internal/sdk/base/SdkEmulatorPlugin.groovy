@@ -84,6 +84,11 @@ public class SdkEmulatorPlugin extends BaseSdkPlugin implements Plugin<Project> 
         copyCodeCoverage.destinationDir = project.ext.androidHostDist
         copyCodeCoverage.mustRunAfter copyFiles
 
+        Task copyQemuUpstream = project.tasks.create("copyBuild${platformName.capitalize()}QemuUpstream", Copy)
+        copyQemuUpstream.from(sdkDebugRoot).include("**/*qemu-link*zip")
+        copyQemuUpstream.destinationDir = project.ext.androidHostDist
+        copyQemuUpstream.mustRunAfter copyFiles
+
         Task copyBuildInfo = project.tasks.create("copyBuild${platformName.capitalize()}Info", Copy)
         copyBuildInfo.from(sdkRoot).include("android-info.txt")
         copyBuildInfo.destinationDir = project.ext.androidHostDist
@@ -96,7 +101,7 @@ public class SdkEmulatorPlugin extends BaseSdkPlugin implements Plugin<Project> 
         Zip zipDebugFiles = project.tasks.create("zip${platformName.capitalize()}DebugSdk", Zip)
         // Tool items do not support multiple labels (only release/debug). We don't want
         // The code-coverage zip to end up in th final debug/release zip. (b/111696853)
-        zipDebugFiles.from(sdkDebugRoot).exclude("**/*code-coverage.zip")
+        zipDebugFiles.from(sdkDebugRoot).exclude("**/*.zip")
         zipDebugFiles.destinationDir = project.ext.androidHostDist
 
         String buildNumber = System.getenv("BUILD_NUMBER")
