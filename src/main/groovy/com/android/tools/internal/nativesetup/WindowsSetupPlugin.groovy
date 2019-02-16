@@ -38,6 +38,8 @@ class WindowsSetupPlugin implements Plugin<Project> {
             }
 
             toolChains {
+                // We will use visual studio to compile on windows.
+                visualCpp(VisualCpp) { }
                 mingw(Gcc) {
                     path "$project.rootDir/../prebuilts/gcc/linux-x86/host/x86_64-w64-mingw32-4.8/bin"
 
