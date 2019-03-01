@@ -1,0 +1,10 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Erwin Jansen <jansene@google.com>
+Code-Review+2: Erwin Jansen <jansene@google.com>
+Autosubmit+1: Erwin Jansen <jansene@google.com>
+Presubmit-Ready+1: Erwin Jansen <jansene@google.com>
+Submitted-by: Erwin Jansen <jansene@google.com>
+Submitted-at: Fri, 01 Mar 2019 19:51:16 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/tools/buildSrc/+/914243
+Project: platform/tools/buildSrc
+Branch: refs/heads/emu-master-dev
