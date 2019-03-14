@@ -21,6 +21,7 @@ import logging
 import argparse
 import datetime
 import os
+import multiprocessing
 import platform
 import sys
 import subprocess
@@ -33,8 +34,9 @@ AOSP_ROOT = os.path.abspath(
     os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", ".."))
 TOOLS = os.path.join(AOSP_ROOT, "tools")
 
-
 start_time = time.time()
+
+
 def _reader(pipe, queue):
   try:
     with pipe:
@@ -43,10 +45,10 @@ def _reader(pipe, queue):
   finally:
     queue.put(None)
 
+
 def log_line(prefix, line):
   passed = datetime.timedelta(seconds=time.time() - start_time)
   logging.info("%s %s| %s", passed, prefix, line.strip())
-
 
 
 def log_std_out(proc, log_prefix):
@@ -56,7 +58,7 @@ def log_std_out(proc, log_prefix):
   Thread(target=_reader, args=[proc.stderr, q]).start()
   for _ in range(2):
     for _, line in iter(q.get, None):
-        log_line(log_prefix, line)
+      log_line(log_prefix, line)
 
 
 def run(cmd, env, log_prefix):
@@ -90,6 +92,15 @@ def install_deps():
 
 def main(argv):
   logging.basicConfig(format="%(message)s", level=logging.INFO)
+  test_cpu_count=multiprocessing.cpu_count()
+
+
+  # The build bots tend to be overloaded, so we want to restrict
+  # cpu usage to prevent strange timeout issues we have seen in the past.
+  # We can remove this once we are building on our own controlled macs
+  if platform.system() == 'Darwin':
+    test_cpu_count = 1
+
   parser = argparse.ArgumentParser(
       description="Configures the android emulator cmake project so it can be build"
   )
@@ -104,6 +115,12 @@ def main(argv):
       required=True,
       dest="build_id",
       help="The emulator build number")
+  pasrser.add_argument(
+      "--test-jobs",
+      type=int,
+      default=test_cpu_count,
+      dest="test_jobs",
+      help="Specifies  the number of tests to run simultaneously")
   parser.add_argument(
       "--target",
       type=str,
@@ -112,12 +129,14 @@ def main(argv):
 
   args = parser.parse_args()
   version = "{0[0]}.{0[1]}.{0[2]}".format(sys.version_info)
-  log_line("inf", "Building on {} - {}, Python: {}".format(platform.system(),
-                                                            platform.uname(), version))
+  log_line(
+      "inf", "Building on {} - {}, Python: {}".format(platform.system(),
+                                                      platform.uname(),
+                                                      version))
 
   target = platform.system().lower()
   if args.target:
-      target = args.target.lower()
+    target = args.target.lower()
 
   if not os.path.isabs(args.out_dir):
     args.out_dir = os.path.join(AOSP_ROOT, args.out_dir)
@@ -132,16 +151,14 @@ def main(argv):
                    "cmake.py")
   ]
 
-
   # Standard arguments for both debug & production.
   args = [
       "--noqtwebengine", "--noshowprefixforinfo", "--out", args.out_dir,
       "--sdk_build_number", args.build_id, "--target", target, "--dist",
-      args.dist_dir
+      args.dist_dir, "--test-jobs", test_jobs
   ]
   prod = ["--crash", "prod", "--symbols", "--symbol_dest", "prod"]
   debug = ["--config", "debug"]
-
 
   # Kick of builds for 2 targets. (debug/release)
   run(launcher + args + prod, {}, "rel")
