@@ -21,6 +21,7 @@ import logging
 import argparse
 import datetime
 import os
+import multiprocessing
 import platform
 import sys
 import subprocess
@@ -35,7 +36,6 @@ AOSP_ROOT = os.path.abspath(
     os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", ".."))
 TOOLS = os.path.join(AOSP_ROOT, "tools")
 
-
 start_time = time.time()
 
 
@@ -47,20 +47,18 @@ def _reader(pipe, queue):
     finally:
         queue.put(None)
 
-
 def log_line(prefix, line):
     passed = datetime.timedelta(seconds=time.time() - start_time)
     logging.info("%s %s| %s", passed, prefix, line.strip())
 
-
 def log_std_out(proc, log_prefix):
-    """Logs the output of the given process."""
-    q = Queue()
-    Thread(target=_reader, args=[proc.stdout, q]).start()
-    Thread(target=_reader, args=[proc.stderr, q]).start()
-    for _ in range(2):
-        for _, line in iter(q.get, None):
-            log_line(log_prefix, line)
+  """Logs the output of the given process."""
+  q = Queue()
+  Thread(target=_reader, args=[proc.stdout, q]).start()
+  Thread(target=_reader, args=[proc.stderr, q]).start()
+  for _ in range(2):
+    for _, line in iter(q.get, None):
+      log_line(log_prefix, line)
 
 
 def run(cmd, env, log_prefix):
@@ -95,6 +93,16 @@ def install_deps():
 
 def main(argv):
     logging.basicConfig(format="%(message)s", level=logging.INFO)
+
+    # We don't want to be too aggressive with concurrency.
+    test_cpu_count=int(multiprocessing.cpu_count() / 4)
+
+    # The build bots tend to be overloaded, so we want to restrict
+    # cpu usage to prevent strange timeout issues we have seen in the past.
+    # We can remove this once we are building on our own controlled macs
+    if platform.system() == 'Darwin':
+        test_cpu_count = 1
+
     parser = argparse.ArgumentParser(
         description="Configures the android emulator cmake project so it can be build"
     )
@@ -109,6 +117,12 @@ def main(argv):
         required=True,
         dest="build_id",
         help="The emulator build number")
+    parser.add_argument(
+        "--test_jobs",
+        type=int,
+        default=test_cpu_count,
+        dest="test_jobs",
+        help="Specifies  the number of tests to run simultaneously")
     parser.add_argument(
         "--target",
         type=str,
@@ -142,7 +156,7 @@ def main(argv):
     args = [
         "--noqtwebengine", "--noshowprefixforinfo", "--out", args.out_dir,
         "--sdk_build_number", args.build_id, "--target", target, "--dist",
-        args.dist_dir
+        args.dist_dir, "--test_jobs", str(args.test_jobs)
     ]
     prod = ["--crash", "prod"]
     debug = ["--config", "debug"]
