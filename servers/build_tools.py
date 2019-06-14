@@ -51,7 +51,7 @@ def log_std_out(proc):
             logging.info(line)
 
 
-def run(cmd, env, log_prefix):
+def run(cmd, env, log_prefix, cwd=AOSP_ROOT):
     currentThread().setName(log_prefix)
     cmd_env = os.environ.copy()
     cmd_env.update(env)
@@ -67,7 +67,7 @@ def run(cmd, env, log_prefix):
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         shell=is_windows,  # Make sure windows propagates ENV vars properly.
-        cwd=AOSP_ROOT,
+        cwd=cwd,
         env=cmd_env)
 
     log_std_out(proc)
@@ -78,11 +78,8 @@ def run(cmd, env, log_prefix):
 
 
 def install_deps():
-    run([
-        "python",
-        os.path.join(AOSP_ROOT, "external", "qemu", "android", "build", "python",
-                     "setup.py"), "develop", "--user"
-    ], {}, "dep")
+    run(["python", "setup.py", "develop", "--user"
+    ], {}, "dep", os.path.join(AOSP_ROOT, "external", "qemu", "android", "build", "python"))
 
 
 def is_presubmit(build_id):
