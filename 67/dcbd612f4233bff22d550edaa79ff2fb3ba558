@@ -1,0 +1,7 @@
+Presubmit-Ready+1: Lingfeng Yang <lfy@google.com>
+Code-Review+2: Lingfeng Yang <lfy@google.com>
+Submitted-by: Lingfeng Yang <lfy@google.com>
+Submitted-at: Fri, 26 Jul 2019 17:07:27 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/tools/buildSrc/+/1092349
+Project: platform/tools/buildSrc
+Branch: refs/heads/emu-master-dev
