@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c46dfc6_fcbbec7a",
+        "filename": "servers/build_tools.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078623
+      },
+      "writtenOn": "2019-08-12T23:00:47Z",
+      "side": 0,
+      "message": "It\u0027s almost all commented out—pretty silly.",
+      "revId": "67dcbd612f4233bff22d550edaa79ff2fb3ba558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
