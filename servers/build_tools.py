@@ -144,6 +144,12 @@ def main(argv):
         type=str,
         default=platform.system(),
         help="The build target, defaults to current os")
+    parser.add_argument(
+        "--qtwebengine",
+        type=str,
+        default=[],
+        dest="qtwebengine",
+        help="Build emulator with QtWebEngine libraries")
 
     args = parser.parse_args()
     version = "{0[0]}.{0[1]}.{0[2]}".format(sys.version_info)
@@ -170,8 +176,12 @@ def main(argv):
                 ]
 
     # Standard arguments for both debug & production.
+    if args.qtwebengine == "qtwebengine":
+        args.qtwebengine = "--qtwebengine"
+    else:
+        args.qtwebengine = "--noqtwebengine"
     cmd = [
-        "--noqtwebengine", "--noshowprefixforinfo", "--out", args.out_dir,
+        args.qtwebengine, "--noshowprefixforinfo", "--out", args.out_dir,
         "--sdk_build_number", args.build_id, "--target", target, "--dist",
         args.dist_dir, "--test_jobs", str(args.test_jobs)
     ]
