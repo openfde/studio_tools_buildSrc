@@ -1,0 +1,8 @@
+Open-Source-Licensing+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Presubmit-Ready+1: Lingfeng Yang <lfy@google.com>
+Code-Review+2: Lingfeng Yang <lfy@google.com>
+Submitted-by: Lingfeng Yang <lfy@google.com>
+Submitted-at: Mon, 09 Mar 2020 18:49:26 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/tools/buildSrc/+/1253631
+Project: platform/tools/buildSrc
+Branch: refs/heads/emu-master-dev
