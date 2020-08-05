@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004231986",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1392439?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "d358690c_3531f7d7",
+          "description": "Change to \"servers/build_tools.py\"",
+          "replacements": [
+            {
+              "path": "servers/build_tools.py",
+              "range": {
+                "startLine": 159,
+                "startChar": 56,
+                "endLine": 159,
+                "endChar": 61
+              },
+              "replacement": "output"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "b5d1f486_e217fbd4",
+        "filename": "servers/build_tools.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-08-05T20:42:23Z",
+      "side": 1,
+      "message": "Common typo found: \"ouput\" -- should it be \"output\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 159,
+        "startChar": 56,
+        "endLine": 159,
+        "endChar": 61
+      },
+      "revId": "868f3045402d0590c920fdde15f72c6fae14cb60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
