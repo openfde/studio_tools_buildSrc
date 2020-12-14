@@ -194,8 +194,12 @@ def main(argv):
         "--sdk_build_number", args.build_id, "--target", target, "--dist",
         args.dist_dir, "--test_jobs", str(args.test_jobs)
     ]
-    prod = ["--crash", "prod"]
+
     debug = ["--config", "debug"]
+    if target == 'darwin_aarch64':
+        prod = ["prod"]
+    else:
+        prod = ["--crash", "prod"]
 
     if args.gfxstream:
         cmd.append(gfxstream_arg)
