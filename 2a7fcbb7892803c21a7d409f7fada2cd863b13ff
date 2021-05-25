@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f0c934_bddaa08d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2021-05-25T17:30:09Z",
+      "side": 1,
+      "message": "This requires the currently reverted cl due to pkg-config missing from mac. (https://android-review.googlesource.com/c/platform/external/qemu/+/1716791)",
+      "revId": "2a7fcbb7892803c21a7d409f7fada2cd863b13ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
