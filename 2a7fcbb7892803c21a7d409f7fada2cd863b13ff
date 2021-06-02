@@ -33,6 +33,24 @@
       "message": "The build bots are looping on osxcross invocation. ",
       "revId": "2a7fcbb7892803c21a7d409f7fada2cd863b13ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec6811c8_920ecefe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2021-06-02T17:36:29Z",
+      "side": 1,
+      "message": "This is due to the fact that we are using the dash shell which is extremely strict when it comes to posix, and our toolchain generator is not able to configure itself properly.",
+      "parentUuid": "736099c6_04ae9d14",
+      "revId": "2a7fcbb7892803c21a7d409f7fada2cd863b13ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
