@@ -90,7 +90,8 @@ class QemuBuilder(object):
         crosscompile = self.target != machine
 
         if crosscompile:
-            return True
+            # Darwin TBD
+            return self.target in ["linux_aarch64", "windows"]
 
         # We need posix to build qemu
         return self.target != "windows"
