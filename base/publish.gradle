@@ -24,7 +24,7 @@ uploadArchives {
             pom.project {
                 name project.ext.pomName
                 description project.ext.pomDesc
-                url 'http://tools.android.com'
+                url 'https://developer.android.com/studio'
                 inceptionYear '2007'
 
                 licenses {
@@ -112,7 +112,7 @@ publishing {
 
             pom.withXml {
                 asNode().appendNode('description', project.ext.pomDesc)
-                asNode().appendNode('url', 'http://tools.android.com/')
+                asNode().appendNode('url', 'https://developer.android.com/studio')
                 asNode().appendNode('name', project.group + '.' + project.archivesBaseName)
 
                 Node license = asNode().appendNode('licenses').appendNode('license')
