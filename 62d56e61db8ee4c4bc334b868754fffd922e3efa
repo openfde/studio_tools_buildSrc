@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3ccd647_8a5cd6b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1056183
+      },
+      "writtenOn": "2022-01-07T17:01:45Z",
+      "side": 1,
+      "message": "Thanks for spotting this - this is landed in https://cs.android.com/android-studio/platform/tools/buildSrc/+/809fc8cd5cbc4087e09a6808aed89b9a75720a3b\nso I\u0027ll abandon this change",
+      "revId": "62d56e61db8ee4c4bc334b868754fffd922e3efa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
