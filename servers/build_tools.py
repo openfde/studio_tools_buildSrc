@@ -249,8 +249,9 @@ def main(argv):
     # Make sure the dist directory exists.
     mkpath(args.dist_dir)
 
+
     # Kick of builds for 2 targets. (debug/release)
-    with ServerConfig(is_presubmit(args.build_id)) as cfg:
+    with ServerConfig(is_presubmit(args.build_id), args) as cfg:
 
         # Build qemu, and make sure the cmake file matches.
         bld = QemuBuilder(target, args.dist_dir, args.out_dir, cfg)
@@ -270,5 +271,6 @@ def main(argv):
 if __name__ == "__main__":
     try:
         main(sys.argv)
+        sys.exit(0)
     except (Exception, KeyboardInterrupt) as exc:
         sys.exit(exc)
