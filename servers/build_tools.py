@@ -249,6 +249,9 @@ def main(argv):
     # Make sure the dist directory exists.
     mkpath(args.dist_dir)
 
+    os.environ["SCCACHE_ERROR_LOG"] = os.path.join(args.dist_dir, "sccache.log")
+    os.environ["SCCACHE_LOG"] = "debug"
+
     # Kick of builds for 2 targets. (debug/release)
     with ServerConfig(is_presubmit(args.build_id)) as cfg:
 
@@ -270,5 +273,6 @@ def main(argv):
 if __name__ == "__main__":
     try:
         main(sys.argv)
+        sys.exit(0)
     except (Exception, KeyboardInterrupt) as exc:
         sys.exit(exc)
