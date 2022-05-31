@@ -21,6 +21,7 @@ import os
 import platform
 import subprocess
 from distutils.spawn import find_executable
+from utils import AOSP_ROOT, run
 
 try:
     import _winreg as winreg
@@ -60,10 +61,36 @@ def disable_debug_policy():
 
 # A class that is responsible for configuring the server when running the build.
 class ServerConfig(object):
+
+    # Cache servers for various platforms.
+    TARGET_MAP = {
+        "windows": "redis://34.145.83.254:443/1",
+        "linux": "redis://34.145.83.254:443/2",
+        "darwin": "redis://34.145.83.254:443/3",
+    }
+
+    def __in_gce(self):
+        try:
+          import requests
+          r = requests.get("http://metadata.google.internal")
+          return r.headers("Metadata-Flavor") == "Google"
+        except:
+            logging.exception("Request failed")
+            return False
+
     def __init__(self, presubmit):
         self.presubmit = presubmit
         self.env = os.environ.copy()
-        self.ccache = find_executable("ccache")
+        self.target = platform.system().lower()
+        search_dir = os.path.join(
+            AOSP_ROOT,
+            "prebuilts",
+            "android-emulator-build",
+            "common",
+            "sccache",
+            "{}-x86_64".format(self.target),
+        )
+        self.sccache = find_executable("sccache", search_dir)
 
     def get_env(self):
         return self.env
@@ -71,24 +98,26 @@ class ServerConfig(object):
     def __enter__(self):
 
         # On windows we do not want debug ui to be activated.
-        if platform.system() == "Windows":
+        if self.target == "windows":
             disable_debug_policy()
 
-        # Never run ccache outside of presubmit, even if it might be available.
-        if not self.presubmit:
-            self.env["CCACHE_DISABLE"] = "True"
-            logging.info("Disabling ccache.")
+        if self.__in_gce():
+            logging.info("Using gs://emu-dev-development for sccache")
+            self.env["SCCACHE_GCS_BUCKET"] = "emu-dev-development"
+            self.env[
+                "SCCACHE_GCS_OAUTH_URL"
+            ] = "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token"
+            self.env["SCCACHE_GCS_RW_MODE"] = "READ_WRITE"
         else:
-            # We cannot rely on mtime for compiler identification as the build bots
-            # do a fresh checkout of the compiler.
-            self.env["CCACHE_COMPILERCHECK"] = "string:%compiler% --version"
-            if self.ccache:
-                logging.info("Enabling ccache.")
+            self.env["SCCACHE_REDIS"] = ServerConfig.TARGET_MAP[self.target]
+            logging.info("Using %s for sccache", ServerConfig.TARGET_MAP[self.target])
+        # Never run ccache outside of presubmit, even if it might be available.
+        if self.sccache:
+            run([self.sccache, "-s"], self.env, "inf")
+
         return self
 
     def __exit__(self, exc_type, exc_value, tb):
         # We clear the cache in case of failures.
-        if exc_type and exc_value:
-            if self.ccache:
-                logging.info("Clearing ccache.")
-                # subprocess.call([self.ccache, '-C'])
+        if self.sccache:
+            run([self.sccache, "-s"], self.env, "inf")
