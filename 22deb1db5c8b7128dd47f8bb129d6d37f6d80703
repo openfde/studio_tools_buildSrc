@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d042a206_46e3e402",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2022-09-23T22:29:35Z",
+      "side": 1,
+      "message": "Need to wait for go/oag/2230025 to merge",
+      "revId": "22deb1db5c8b7128dd47f8bb129d6d37f6d80703",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
