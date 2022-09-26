@@ -52,7 +52,15 @@ def install_deps():
         os.makedirs(site.USER_SITE)
 
     run(
-        [PYTHON_EXE, "setup.py", "develop", "--user"],
+        [
+            PYTHON_EXE,
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".",
+            "--user",
+        ],
         {},
         "dep",
         os.path.join(AOSP_ROOT, "external", "qemu", "android", "build", "python"),
