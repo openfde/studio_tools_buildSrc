@@ -52,8 +52,20 @@ def install_deps():
         os.makedirs(site.USER_SITE)
 
     run(
-        [PYTHON_EXE, "setup.py", "develop", "--user"],
-        {},
+        [
+            PYTHON_EXE,
+            "-m",
+            "pip",
+            "install",
+            "-e",
+            ".",
+            "--config-settings",
+            "editable_mode=compat",
+            "--user",
+        ],
+        {
+            "SETUPTOOLS_ENABLE_FEATURES": "legacy-editable",
+        },
         "dep",
         os.path.join(AOSP_ROOT, "external", "qemu", "android", "build", "python"),
     )
