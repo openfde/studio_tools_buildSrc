@@ -119,6 +119,7 @@ def main(argv):
     cmd = [
         qtwebengine_arg,
         "--noshowprefixforinfo",
+        "--integration-tests",
         "--out",
         args.out_dir,
         "--sdk_build_number",
