@@ -78,6 +78,9 @@ def main(argv):
     parser.add_argument(
         "--gfxstream", action="store_true", help="Build gfxstream libraries"
     )
+    parser.add_argument(
+        "--gfxstream_only", action="store_true", help="Build gfxstream libraries only"
+    )
     parser.add_argument("--crosvm", action="store_true", help="Build crosvm")
     parser.add_argument(
         "--generate", action="store_true", help="Generate and replaceqemu files only."
@@ -133,6 +136,8 @@ def main(argv):
 
     prod = ["--crash", "prod"]
 
+    if args.gfxstream_only:
+        cmd.append('--gfxstream_only')
     if args.gfxstream:
         cmd.append(gfxstream_arg)
     if args.crosvm:
