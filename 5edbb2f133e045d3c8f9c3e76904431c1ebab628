@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45524ae0_0710d1ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1576895
+      },
+      "writtenOn": "2022-11-23T00:35:47Z",
+      "side": 1,
+      "message": "This change depends on https://r.android.com/2313378.",
+      "revId": "5edbb2f133e045d3c8f9c3e76904431c1ebab628",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
