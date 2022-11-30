@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "173ca89f_5f45a411",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2022-11-30T17:05:08Z",
+      "side": 1,
+      "message": "This needs to be rebased on top of emu-master-dev, to work around the windows build break.",
+      "revId": "01d0a0bcaca201c7cefd92ac193aadb2d9f5582a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
