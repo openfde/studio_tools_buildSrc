@@ -117,11 +117,9 @@ def main(argv):
     # Standard arguments for both debug & production.
     if args.qtwebengine:
         qtwebengine_arg = "--qtwebengine"
-    else:
-        qtwebengine_arg = "--noqtwebengine"
+
     cmd = [
         qtwebengine_arg,
-        "--noshowprefixforinfo",
         "--out",
         args.out_dir,
         "--sdk_build_number",
@@ -158,6 +156,10 @@ def main(argv):
             cmd = cmd + ["--ccache", cfg.sccache]
 
         run(launcher + cmd + prod, cfg.get_env(), "bld")
+
+        # Let's run the e2e tests.
+        if presubmit and target == "linux":
+            run(launcher + ["--task", "IntegrationTest"], cfg.get_env(), "tst")
 
     logging.info("Build completed!")
 
