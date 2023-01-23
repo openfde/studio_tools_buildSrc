@@ -21,16 +21,16 @@ import multiprocessing
 import os
 import platform
 import sys
+from pathlib import Path
 
 from server_config import ServerConfig
-
 from utils import (
-    PYTHON_EXE,
     AOSP_ROOT,
-    is_presubmit,
-    run,
-    log_system_info,
+    PYTHON_EXE,
     config_logging,
+    is_presubmit,
+    log_system_info,
+    run,
 )
 
 
@@ -109,15 +109,13 @@ def main(argv):
 
     crosscompile = target != platform.system().lower()
 
-    if not os.path.isabs(args.out_dir):
-        args.out_dir = os.path.join(AOSP_ROOT, args.out_dir)
+    if not Path(args.out_dir).absolute():
+        args.out_dir = AOSP_ROOT / args.out_dir
 
     # This how we are going to launch the python build script
     launcher = [
         PYTHON_EXE,
-        os.path.join(
-            AOSP_ROOT, "external", "qemu", "android", "build", "python", "cmake.py"
-        ),
+        AOSP_ROOT / "external" / "qemu" / "android" / "build" / "python" / "cmake.py",
     ]
 
     gfxstream_arg = "--gfxstream"
@@ -156,7 +154,7 @@ def main(argv):
     # Kick of builds for 2 targets. (debug/release)
     presubmit = is_presubmit(args.build_id)
     with ServerConfig(presubmit, args) as cfg:
-        if not target == 'windows':
+        if not target == "windows":
             # sccache does not (yet?) make life better on windows in gce.
             cmd = cmd + ["--ccache", cfg.sccache]
 
@@ -169,14 +167,20 @@ def main(argv):
             and not args.gfxstream
             and not args.gfxstream_only
         ):
-            run(launcher + cmd + prod + ["--task", "IntegrationTest"], cfg.get_env(), "tst")
+            run(
+                launcher + cmd + prod + ["--task", "IntegrationTest"],
+                cfg.get_env(),
+                "tst",
+            )
 
     logging.info("Build completed!")
 
 
 if __name__ == "__main__":
-    try:
-        main(sys.argv)
-        sys.exit(0)
-    except (Exception, KeyboardInterrupt) as exc:
-        sys.exit(exc)
+    main(sys.argv)
+    # try:
+    #     main(sys.argv)
+    #     sys.exit(0)
+    # except (Exception, KeyboardInterrupt) as exc:
+    #     sys.exit(exc)
+    #     raise exc

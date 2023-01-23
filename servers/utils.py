@@ -13,29 +13,27 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-import json
 import logging
 import os
 import platform
 import socket
 import subprocess
 import sys
-from threading import currentThread
+from pathlib import Path
+from queue import Queue
+from threading import currentThread, Thread
 
 from time_formatter import TimeFormatter
 
-if sys.version_info[0] == 3:
-    from queue import Queue
+OS_NAME = platform.system().lower()
+AOSP_ROOT = Path(os.path.dirname(__file__)).absolute().parents[2]
+TOOLS = AOSP_ROOT / "tools"
+PYTHON_DIR = AOSP_ROOT / "prebuilts" / "python" / f"{OS_NAME}-x86"
+if OS_NAME != "windows":
+    PYTHON_EXE = PYTHON_DIR / "bin" / "python3"
 else:
-    from Queue import Queue
+    PYTHON_EXE = PYTHON_DIR / "python.exe"
 
-from threading import Thread, currentThread
-
-AOSP_ROOT = os.path.abspath(
-    os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "..")
-)
-TOOLS = os.path.join(AOSP_ROOT, "tools")
-PYTHON_EXE = sys.executable or "python"
 TARGET_MAP = {
     "windows": "windows_msvc-x86_64",
     "linux": "linux-x86_64",
@@ -50,12 +48,25 @@ def platform_to_cmake_target(target):
     return TARGET_MAP[target]
 
 
-def is_presubmit(build_id):
+def is_presubmit(build_id: str) -> bool:
+    """Check if a build ID is a pre-submit build.
+
+    Args:
+        build_id (str): The build ID to check.
+
+    Returns:
+        bool: True if the build ID is a pre-submit build, False otherwise.
+
+    """
     return build_id.startswith("P")
 
 
-def get_host_and_ip():
-    """Try to get my hostname and ip address."""
+def get_host_and_ip() -> (str, str):
+    """Try to get my hostname and ip address.
+
+    Returns:
+        (str, str): Hostname and ip adress tuplle`1
+    """
     st = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
         st.connect(("10.255.255.255", 1))
@@ -120,17 +131,15 @@ def log_system_info():
     )
 
 
+
 def run(cmd, env, log_prefix, cwd=AOSP_ROOT, throw_on_failure=True):
     currentThread().setName(log_prefix)
     cmd_env = os.environ.copy()
     cmd_env.update(env)
     is_windows = platform.system() == "Windows"
+    cmd = [str(x) for x in cmd]
 
-    logging.info("=" * 140)
-    logging.info(json.dumps(cmd_env, sort_keys=True))
     logging.info("%s $> %s", cwd, " ".join(cmd))
-    logging.info("=" * 140)
-
     proc = subprocess.Popen(
         cmd,
         stdout=subprocess.PIPE,
@@ -138,6 +147,7 @@ def run(cmd, env, log_prefix, cwd=AOSP_ROOT, throw_on_failure=True):
         shell=is_windows,  # Make sure windows propagates ENV vars properly.
         cwd=cwd,
         env=cmd_env,
+        encoding="utf-8",
     )
 
     _log_proc(proc, log_prefix)
@@ -159,14 +169,13 @@ def log_to_queue(q, line):
 def _reader(pipe, logfn):
     try:
         with pipe:
-            for line in iter(pipe.readline, b""):
-                lg = line[:-1]
+            for line in iter(pipe.readline, ""):
                 try:
-                    lg = lg.decode("utf-8")
+                    lg = line[:-1]
+                    logfn(lg.strip())
                 except Exception as e:
-                    logfn("Failed to utf-8 decode line, {}".format(e))
-                    lg = str(lg)
-                logfn(lg.strip())
+                    logfn("Failed to log line due to %s", e)
+
     finally:
         pass
 
