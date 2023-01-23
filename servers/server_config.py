@@ -14,31 +14,43 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-
-import itertools
+import json
 import logging
 import os
 import platform
+import shutil
 import socket
-from distutils.spawn import find_executable
+import urllib.request
+
 from utils import AOSP_ROOT, run
 
 try:
-    import _winreg as winreg
+    import winreg
 except:
     # Winreg is a windows only thing..
     pass
 
 
 def disable_debug_policy():
+    """
+    Disable Windows Error Reporting UI and clear out the just in time debuggers.
+
+    This function opens the Windows registry and sets the value of the
+    "DontShowUI" key in the "Windows Error Reporting" key to 1.
+    This disables the Windows Error Reporting UI, so that error reports
+    are no longer shown to the user.
+
+    Additionally, this function clears out the just in time debuggers by deleting
+    the "Debugger" value in the "AeDebug" key of the registry.
+    """
     try:
         with winreg.OpenKey(
             winreg.HKEY_LOCAL_MACHINE,
             r"SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting",
         ) as registry_key:
             winreg.SetValue(registry_key, "DontShowUI", 1)
-    except:
-        logging.error("Failed to retrieve, set status.")
+    except OSError as err:
+        logging.error("Failed update error reporting state in registry due to %s", err)
 
     # Next clear out the just in time debuggers.
     todelete = [
@@ -55,7 +67,7 @@ def disable_debug_policy():
                 winreg.HKEY_LOCAL_MACHINE, current_key, 0, winreg.KEY_ALL_ACCESS
             ) as open_key:
                 winreg.DeleteValue(open_key, entry)
-        except:
+        except OSError as _err:
             pass
 
 
@@ -68,12 +80,10 @@ class ServerConfig(object):
     def __in_gce(self):
         """Queries the magic url to determine if we are in GCE"""
         try:
-            # TODO(jansene): Remove once windows buildbots are using PY3
-            import urllib.request
             with urllib.request.urlopen("http://metadata.google.internal") as r:
                 return r.getheader("Metadata-Flavor") == "Google"
-        except:
-            logging.info("Unable to query magic url, we are not in gce.")
+        except Exception as err:
+            logging.info("Unable to query magic url (%s), we are not in gce.", err)
             return False
 
     def __can_use_redis(self):
@@ -83,8 +93,10 @@ class ServerConfig(object):
             s.settimeout(2.5)
             s.connect((ServerConfig.REDIS_SCCACHE_IP, ServerConfig.REDIS_PORT))
             return True
-        except:
-            logging.exception("Unable to connect to redis, we are not in corp.")
+        except Exception as err:
+            logging.info(
+                "Unable to connect to redis (%s), we are not in corp.", err
+            )
         return False
 
     def __init__(self, presubmit, args):
@@ -92,15 +104,16 @@ class ServerConfig(object):
         self.presubmit = presubmit
         self.env = os.environ.copy()
         self.target = platform.system().lower()
-        search_dir = os.path.join(
-            AOSP_ROOT,
-            "prebuilts",
-            "android-emulator-build",
-            "common",
-            "sccache",
-            "{}-x86_64".format(self.target),
+        search_dir = (
+            AOSP_ROOT
+            / "prebuilts"
+            / "android-emulator-build"
+            / "common"
+            / "sccache"
+            / f"{self.target}-x86_64"
         )
-        self.sccache = find_executable("sccache", search_dir)
+        logging.info("Checking %s", search_dir)
+        self.sccache = shutil.which(cmd="sccache", path=search_dir)
 
     def get_env(self):
         return self.env
@@ -132,6 +145,11 @@ class ServerConfig(object):
 
         # We will terminate sccache upon completion
         self.env["SCCACHE_IDLE_TIMEOUT"] = "0"
+
+
+        logging.info("=" * 140)
+        logging.info(json.dumps(self.env, sort_keys=True))
+        logging.info("=" * 140)
         if self.sccache:
             # This will print stats, and launch the server if needed
             run([self.sccache, "--stop-server"], self.env, "scc", AOSP_ROOT, False)
