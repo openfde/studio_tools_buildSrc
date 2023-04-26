@@ -165,9 +165,7 @@ def main(argv):
         run(launcher + cmd, cfg.get_env(), "bld")
 
         # Let's run the e2e tests.
-        if (
-            False
-            and presubmit  # We disable the IntegrationTests due to stability issues.
+        if (presubmit  # We disable the IntegrationTests due to stability issues.
             and target == "linux"
             and not args.gfxstream
             and not args.gfxstream_only
