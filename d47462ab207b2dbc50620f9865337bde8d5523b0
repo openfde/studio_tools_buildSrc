@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c871aed1_53162263",
+        "filename": "servers/build_tools.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2023-04-26T20:00:56Z",
+      "side": 1,
+      "message": "why not gfxstream ?",
+      "range": {
+        "startLine": 170,
+        "startChar": 9,
+        "endLine": 171,
+        "endChar": 39
+      },
+      "revId": "d47462ab207b2dbc50620f9865337bde8d5523b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
