@@ -16,6 +16,24 @@
       "message": "You should be able to do append both `--feature` and `enable_system_rust` without having to use the other cl.",
       "revId": "0ead341db86e4df1476e2e04eead6f8483fe3ce3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "703db81c_cde2110d",
+        "filename": "servers/build_tools.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2023-10-17T17:52:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "41ec9d29_47a9f008",
+      "revId": "0ead341db86e4df1476e2e04eead6f8483fe3ce3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
