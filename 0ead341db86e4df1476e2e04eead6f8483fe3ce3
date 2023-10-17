@@ -34,6 +34,24 @@
       "parentUuid": "41ec9d29_47a9f008",
       "revId": "0ead341db86e4df1476e2e04eead6f8483fe3ce3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8314e4d9_c4d784ae",
+        "filename": "servers/build_tools.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2023-10-17T17:53:19Z",
+      "side": 1,
+      "message": "That makes sense. I will go with your suggestion.",
+      "parentUuid": "703db81c_cde2110d",
+      "revId": "0ead341db86e4df1476e2e04eead6f8483fe3ce3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
