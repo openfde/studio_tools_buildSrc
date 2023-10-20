@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "878ecf22_c2ca8493",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2023-10-20T18:33:08Z",
+      "side": 1,
+      "message": "https://android-build.corp.google.com/artifact/pending/P64336484/emulator-mac_aarch64/latest/view/logs%2Fbuild.log Target is built with system rust after passing `-feature enable_system_rust`",
+      "revId": "081d5de4cd45fed2a6e5374c91ce84ac8bcbc32c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
