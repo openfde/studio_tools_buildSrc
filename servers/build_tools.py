@@ -13,48 +13,27 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-from __future__ import absolute_import, division, print_function
-
 import argparse
 import logging
 import multiprocessing
 import os
 import platform
 import sys
+from pathlib import Path
 
+from log_handler import config_logging
 from server_config import ServerConfig
-
-from utils import (
-    PYTHON_EXE,
-    AOSP_ROOT,
-    is_presubmit,
-    run,
-    log_system_info,
-    config_logging,
-)
+from utils import AOSP_ROOT, BAZEL, is_presubmit, log_system_info, run
 
 
 def main(argv):
     config_logging()
     log_system_info()
 
-    # We don't want to be too aggressive with concurrency.
-    test_cpu_count = int(multiprocessing.cpu_count() / 4)
-
-    # The build bots tend to be overloaded, so we want to restrict
-    # cpu usage to prevent strange timeout issues we have seen in the past.
-    # We can increment this once we are building on our own controlled macs
-    if platform.system() == "Darwin":
-        test_cpu_count = 2
-
-    parser = argparse.ArgumentParser(
-        description="Configures the android emulator cmake project so it can be build"
-    )
+    parser = argparse.ArgumentParser(description="Builds the android emulator")
+    parser.add_argument("--out", type=str, required=True, help="The output directory")
     parser.add_argument(
-        "--out_dir", type=str, required=True, help="The output directory"
-    )
-    parser.add_argument(
-        "--dist_dir", type=str, required=True, help="The destination directory"
+        "--dist", type=str, required=True, help="The destination directory"
     )
     parser.add_argument(
         "--build-id",
@@ -65,123 +44,32 @@ def main(argv):
         help="The emulator build number",
     )
     parser.add_argument(
-        "--test_jobs",
-        type=int,
-        default=test_cpu_count,
-        dest="test_jobs",
-        help="Specifies  the number of tests to run simultaneously",
-    )
-    parser.add_argument(
         "--target",
         type=str,
         default=platform.system(),
         help="The build target, defaults to current os",
     )
-    parser.add_argument(
-        "--qtwebengine",
-        action="store_true",
-        help="Build emulator with QtWebEngine libraries",
-    )
-    parser.add_argument(
-        "--gfxstream",
-        action="store_true",
-        help="Build the emulator with the gfxstream libraries",
-    )
-    parser.add_argument(
-        "--enable_system_rust",
-        action="store_true",
-        help="Build the emulator with the System Rust on the host machine",
-    )
-    parser.add_argument(
-        "--gfxstream_only", action="store_true", help="Build gfxstream libraries only"
-    )
-    parser.add_argument("--crosvm", action="store_true", help="Build crosvm")
-    parser.add_argument(
-        "--generate", action="store_true", help="Generate and replaceqemu files only."
-    )
-    parser.add_argument(
-        "--with_debug", action="store_true", help="Build debug instead of release"
-    )
 
     args = parser.parse_args()
-
     os.environ["GIT_DISCOVERY_ACROSS_FILESYSTEM"] = "1"
-
     target = platform.system().lower()
 
     if args.target:
         target = args.target.lower()
 
-    if not os.path.isabs(args.out_dir):
-        args.out_dir = os.path.join(AOSP_ROOT, args.out_dir)
+    out = Path(args.out)
+    if not out.is_absolute():
+        out = AOSP_ROOT / args.out
 
-    # This how we are going to launch the python build script
-    launcher = [
-        PYTHON_EXE,
-        os.path.join(
-            AOSP_ROOT, "external", "qemu", "android", "build", "python", "cmake.py"
-        ),
-    ]
-
-    gfxstream_arg = "--gfxstream"
-    crosvm_arg = "--crosvm"
-
-    cmd = [
-        "--out",
-        args.out_dir,
-        "--sdk_build_number",
-        args.build_id,
-        "--target",
-        target,
-        "--dist",
-        args.dist_dir,
-        "--test_jobs",
-        str(args.test_jobs),
-    ]
-
-    # Standard arguments for both debug & production.
-    if args.qtwebengine:
-        cmd.append("--qtwebengine")
-    if args.gfxstream_only:
-        cmd.append("--gfxstream_only")
-    if args.gfxstream:
-        cmd.append(gfxstream_arg)
-    if args.crosvm:
-        cmd.append(crosvm_arg)
-    if args.enable_system_rust:
-        cmd = cmd + ["--feature", "enable_system_rust"]
-    if args.with_debug:
-        cmd = cmd + ["--config", "debug"]
-
-    # Make sure the dist directory exists.
-    os.makedirs(args.dist_dir, exist_ok=True)
-
-    # Kick of builds for 2 targets. (debug/release)
-    presubmit = is_presubmit(args.build_id)
-
-    if presubmit:
-        logging.info("Not uploading symbols for presubmit builds.")
-    else:
-        cmd = cmd + ["--crash", "prod"]
-
-    with ServerConfig(presubmit, args) as cfg:
-        if not target == "windows":
-            # sccache does not (yet?) make life better on windows in gce.
-            cmd = cmd + ["--ccache", cfg.sccache]
-
-        run(launcher + cmd, cfg.get_env(), "bld")
-
-        # Let's run the e2e tests.
-        if (presubmit  # We disable the IntegrationTests due to stability issues.
-            and target == "linux"
-            and not args.gfxstream_only
-        ):
-            run(launcher + cmd + ["--task", "IntegrationTest"], cfg.get_env(), "tst")
+    with ServerConfig(is_presubmit(args.build_id), args) as cfg:
+        run([BAZEL, "build", "@zlib//:all"], cfg.get_env())
 
     logging.info("Build completed!")
 
 
 if __name__ == "__main__":
+    main(sys.argv)
+
     try:
         main(sys.argv)
         sys.exit(0)
