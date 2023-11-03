@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77ed725_05d88aef",
+        "filename": "servers/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2023-11-03T18:54:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "176ae8b5_79cc750e",
+      "range": {
+        "startLine": 55,
+        "startChar": 23,
+        "endLine": 55,
+        "endChar": 54
+      },
+      "revId": "fed4d6fff4c4a912e1b83cd9d5974b70ede84faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fd31aed_d9c40730",
@@ -108,6 +132,30 @@
       "writtenOn": "2023-11-03T17:59:21Z",
       "side": 1,
       "message": "nit: `to_delete`?",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "revId": "fed4d6fff4c4a912e1b83cd9d5974b70ede84faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "250c7322_41418b73",
+        "filename": "servers/build_environment.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2023-11-03T18:54:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "696d333b_1526da21",
       "range": {
         "startLine": 41,
         "startChar": 4,
@@ -202,6 +250,30 @@
       "side": 1,
       "message": "Will remove.",
       "parentUuid": "6262e9ac_2c09bc10",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 59
+      },
+      "revId": "fed4d6fff4c4a912e1b83cd9d5974b70ede84faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9562821b_13d673fb",
+        "filename": "servers/build_environment.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2023-11-03T18:54:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30565881_af0db985",
       "range": {
         "startLine": 68,
         "startChar": 8,
