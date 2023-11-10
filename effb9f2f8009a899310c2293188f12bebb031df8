@@ -16,6 +16,24 @@
       "message": "do we plan to make it build all prebuilts with this flag?",
       "revId": "effb9f2f8009a899310c2293188f12bebb031df8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e65cc99_fb10c8a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128973
+      },
+      "writtenOn": "2023-11-10T19:15:39Z",
+      "side": 1,
+      "message": "For now, if you specify `--prebuilts` with no additional arguments, it will build all known emulator prebuilts. This list only contains Qt for now.",
+      "parentUuid": "f3390e2d_22c4e230",
+      "revId": "effb9f2f8009a899310c2293188f12bebb031df8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
