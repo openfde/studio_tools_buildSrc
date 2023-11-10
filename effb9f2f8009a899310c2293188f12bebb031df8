@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3390e2d_22c4e230",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2023-11-10T19:13:31Z",
+      "side": 1,
+      "message": "do we plan to make it build all prebuilts with this flag?",
+      "revId": "effb9f2f8009a899310c2293188f12bebb031df8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
