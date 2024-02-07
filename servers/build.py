@@ -82,6 +82,9 @@ if __name__ == "__main__":
     start_time = time.monotonic()
     try:
         main()
+    except Exception as e:
+        logging.fatal("Build failed due to %s", e)
+        sys.exit(1)
     finally:
         end_time = time.monotonic()
         logging.info(
