@@ -26,6 +26,47 @@ from log_handler import config_logging
 from utils import AOSP_ROOT, BAZEL, run
 
 
+def _get_python_exe():
+    """Returns the python interpreter we ship with aosp.
+
+    The samples are guaranteed to work against this version.
+    """
+    os_name = platform.system().lower()
+    python_dir = AOSP_ROOT / "prebuilts" / "python" / f"{os_name}-x86"
+    if os_name != "windows":
+        return python_dir / "bin" / "python3"
+    else:
+        return python_dir / "python.exe"
+
+
+def build_trusty(args):
+    toolchain = AOSP_ROOT / "external" / "qemu" / "google" / "toolchain"
+    build = toolchain / "build-qemu-trusty"
+    zip_name = f"sdk-repo-{args.target}-qemu-{args.build_id}.zip"
+
+    dist = Path(args.dist)
+    dist.mkdir(exist_ok=True, parents=True)
+    bld_dir = Path("out")
+    bld_dir.mkdir(exist_ok=True, parents=True)
+
+    with BuildEnvironment(args) as cfg:
+        command = [
+            build,
+            bld_dir,
+            dist / zip_name,
+        ]
+        run(command, cfg.get_env(), AOSP_ROOT)
+
+
+def generate_aemu_bazel(args):
+    amc = AOSP_ROOT / "external" / "qemu" / "google" / "toolchain" / "src" / "amc.py"
+    dist = Path(args.dist)
+    dist.mkdir(exist_ok=True, parents=True)
+    with BuildEnvironment(args) as cfg:
+        command = [_get_python_exe(), amc, "bazel", "--aosp", AOSP_ROOT, dist]
+        run(command, cfg.get_env(), AOSP_ROOT, timeout=2400)
+
+
 def main():
     config_logging()
 
@@ -61,22 +102,7 @@ def main():
     if "trusty" in args.target:
         build = toolchain / "build-qemu-trusty"
     else:
-        build = toolchain / "build-qemu"
-
-    zip_name = f"sdk-repo-{args.target}-qemu-{args.build_id}.zip"
-
-    dist = Path(args.dist)
-    dist.mkdir(exist_ok=True, parents=True)
-    bld_dir = Path("out")
-    bld_dir.mkdir(exist_ok=True, parents=True)
-
-    with BuildEnvironment(args) as cfg:
-        command = [
-            build,
-            bld_dir,
-            dist / zip_name,
-        ]
-        run(command, cfg.get_env(), AOSP_ROOT)
+        generate_aemu_bazel(args)  # Do not submit, used to generate all targets!
 
 
 if __name__ == "__main__":
