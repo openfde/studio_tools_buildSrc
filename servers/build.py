@@ -45,11 +45,21 @@ def build_trusty(args):
         run(command, cfg.get_env(), AOSP_ROOT)
 
 
+def generate_aemu_bazel(args):
+    amc = AOSP_ROOT / "external" / "qemu" / "google" / "toolchain" / "src" / "amc.py"
+    dist = Path(args.dist)
+    dist.mkdir(exist_ok=True, parents=True)
+    with BuildEnvironment(args) as cfg:
+        command = [sys.executable, amc, "bazel", dist]
+        run(command, cfg.get_env(), AOSP_ROOT)
+
+
 def build_aemu(args):
     targets = [
         "//external/qemu:qemu-system-aarch64",
         "//external/qemu:qemu-system-riscv64",
         "//external/qemu:qemu-system-x86_64",
+        "//external/qemu:qemu-img",
     ]
     system = f"{platform.system().lower()}-x86_64"
     bazel = AOSP_ROOT / "prebuilts" / "bazel" / system / "bazel"
@@ -99,7 +109,7 @@ def main():
     if "trusty" in args.target:
         build_trusty(args)
     else:
-        build_aemu(args)
+        generate_aemu_bazel(args) # Do not submit, used to generate all targets!
 
 
 if __name__ == "__main__":
