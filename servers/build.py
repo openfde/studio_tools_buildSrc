@@ -26,6 +26,38 @@ from log_handler import config_logging
 from utils import AOSP_ROOT, BAZEL, run
 
 
+def build_trusty(args):
+    toolchain = AOSP_ROOT / "external" / "qemu" / "google" / "toolchain"
+    build = toolchain / "build-qemu-trusty"
+    zip_name = f"sdk-repo-{args.target}-qemu-{args.build_id}.zip"
+
+    dist = Path(args.dist)
+    dist.mkdir(exist_ok=True, parents=True)
+    bld_dir = Path("out")
+    bld_dir.mkdir(exist_ok=True, parents=True)
+
+    with BuildEnvironment(args) as cfg:
+        command = [
+            build,
+            bld_dir,
+            dist / zip_name,
+        ]
+        run(command, cfg.get_env(), AOSP_ROOT)
+
+
+def build_aemu(args):
+    targets = [
+        "//external/qemu:qemu-system-aarch64",
+        "//external/qemu:qemu-system-riscv64",
+        "//external/qemu:qemu-system-x86_64",
+    ]
+    platform = f"{platform.system().lower()}-x86_64"
+    bazel = AOSP_ROOT / "prebuilts" / "bazel" / platform / "bazel"
+    with BuildEnvironment(args) as cfg:
+        command = [bazel, "build"] + targets
+        run(command, cfg.get_env(), AOSP_ROOT)
+
+
 def main():
     config_logging()
 
@@ -56,27 +88,10 @@ def main():
     )
 
     args = parser.parse_args()
-    toolchain = AOSP_ROOT / "external" / "qemu" / "google" / "toolchain"
-
     if "trusty" in args.target:
-        build = toolchain / "build-qemu-trusty"
+        build_trusty(args)
     else:
-        build = toolchain / "build-qemu"
-
-    zip_name = f"sdk-repo-{args.target}-qemu-{args.build_id}.zip"
-
-    dist = Path(args.dist)
-    dist.mkdir(exist_ok=True, parents=True)
-    bld_dir = Path("out")
-    bld_dir.mkdir(exist_ok=True, parents=True)
-
-    with BuildEnvironment(args) as cfg:
-        command = [
-            build,
-            bld_dir,
-            dist / zip_name,
-        ]
-        run(command, cfg.get_env(), AOSP_ROOT)
+        build_aemu(args)
 
 
 if __name__ == "__main__":
