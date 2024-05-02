@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a7b2e54_ddf0b82c",
+        "filename": "servers/build_tools.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-05-02T14:22:03Z",
+      "side": 1,
+      "message": "I wonder if a symlink from C:\\T -\u003e the long path would make things better.",
+      "revId": "6191aa77b4884fdd1bc6ffdf9d296382a21ee384",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
