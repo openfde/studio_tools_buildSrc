@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9372cf57_67b2e1d9",
+        "filename": "servers/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-05-15T22:41:15Z",
+      "side": 1,
+      "message": "I would possibly change the timeout at caller site, instead of changing the default - assuming that only bazel invocation needs more than 10 minutes.",
+      "range": {
+        "startLine": 40,
+        "startChar": 64,
+        "endLine": 40,
+        "endChar": 68
+      },
+      "revId": "2a970d383ec2df2d9736cafadb4e4a883ff4e680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
