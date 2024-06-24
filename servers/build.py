@@ -38,6 +38,19 @@ def copy_zip_files(src_dir: Path, dst_dir: Path, match: str):
         logging.info("Copied '%s' to '%s'", zip_file, dst_dir)
 
 
+def _get_python_exe():
+    """Returns the python interpreter we ship with aosp.
+
+    The samples are guaranteed to work against this version.
+    """
+    os_name = platform.system().lower()
+    python_dir = AOSP_ROOT / "prebuilts" / "python" / f"{os_name}-x86"
+    if os_name != "windows":
+        return python_dir / "bin" / "python3"
+    else:
+        return python_dir / "python.exe"
+
+
 def build_trusty(args):
     toolchain = AOSP_ROOT / "external" / "qemu" / "google" / "toolchain"
     build = toolchain / "build-qemu-trusty"
@@ -57,8 +70,32 @@ def build_trusty(args):
         run(command, cfg.get_env(), AOSP_ROOT, timeout=1200)
 
 
+def generate_aemu_bazel(args):
+    amc = AOSP_ROOT / "external" / "qemu" / "google" / "toolchain" / "src" / "amc.py"
+    dist = Path(args.dist)
+    dist.mkdir(exist_ok=True, parents=True)
+    with BuildEnvironment(args) as cfg:
+        command = [
+            _get_python_exe(),
+            amc,
+            "-v",
+            "bazel",
+            "--aosp",
+            AOSP_ROOT,
+            dist,
+            "--buildid",
+            args.build_id,
+        ]
+        run(command, cfg.get_env(), AOSP_ROOT, timeout=2400)
+
+
 def build_aemu(args):
-    targets = ["//hardware/generic/goldfish/emulator:release"]
+    targets = [
+        "//external/qemu:qemu-system-aarch64",
+        "//external/qemu:qemu-system-riscv64",
+        "//external/qemu:qemu-system-x86_64",
+        "//external/qemu:qemu-img",
+    ]
     system = f"{platform.system().lower()}-x86_64"
     bazel = AOSP_ROOT / "prebuilts" / "bazel" / system / "bazel"
     bazel_explain_file = Path(args.dist) / "logs" / "bazel_explain.log"
@@ -121,7 +158,7 @@ def main():
     if "trusty" in args.target:
         build_trusty(args)
     else:
-        build_aemu(args)
+        generate_aemu_bazel(args)  # Do not submit, used to generate all targets!
 
 
 if __name__ == "__main__":
