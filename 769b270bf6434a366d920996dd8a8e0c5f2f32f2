@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85d5ab9_855f7914",
+        "filename": "servers/build_tools.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1087303
+      },
+      "writtenOn": "2024-08-07T16:34:44Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d4b97d4_ceac4e99",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "servers/build_tools.py",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "servers/build_tools.py",
+              "range": {
+                "startLine": 206,
+                "startChar": 0,
+                "endLine": 208,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "769b270bf6434a366d920996dd8a8e0c5f2f32f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
