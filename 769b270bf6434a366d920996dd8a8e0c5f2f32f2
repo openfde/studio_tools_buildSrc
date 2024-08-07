@@ -50,6 +50,30 @@
       ],
       "revId": "769b270bf6434a366d920996dd8a8e0c5f2f32f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c138dda_fca9e9be",
+        "filename": "servers/build_tools.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-08-07T18:44:00Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "f85d5ab9_855f7914",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 19
+      },
+      "revId": "769b270bf6434a366d920996dd8a8e0c5f2f32f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
