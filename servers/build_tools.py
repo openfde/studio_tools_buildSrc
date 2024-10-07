@@ -118,6 +118,8 @@ def main(argv):
     args = parser.parse_args()
 
     os.environ["GIT_DISCOVERY_ACROSS_FILESYSTEM"] = "1"
+    logging.info("Change_info has: %s", args.change_info)
+    sys.exit(1)
 
     target = platform.system().lower()
 
@@ -195,6 +197,7 @@ def main(argv):
         logging.info("Not uploading symbols for presubmit builds.")
     else:
         cmd = cmd + ["--crash", "prod"]
+
 
     with ServerConfig(presubmit, args) as cfg:
         if not target == "windows":
