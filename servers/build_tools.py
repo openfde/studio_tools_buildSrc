@@ -24,6 +24,7 @@ import sys
 
 from server_config import ServerConfig
 from pyrunner import AospPyRunner
+from change_info import ChangeInfo
 
 from utils import (
     PYTHON_EXE,
@@ -138,7 +139,9 @@ def main(argv):
     # downloading things from the internet (git submodules, gclient stuff), and SSL is ripped out
     # in AOSP python.
     if args.prebuilts is None:
-        repo = os.path.join(AOSP_ROOT, "external", "adt-infra", "devpi", "repo", "simple")
+        repo = os.path.join(
+            AOSP_ROOT, "external", "adt-infra", "devpi", "repo", "simple"
+        )
         pyrun = AospPyRunner(repo=repo, skip_display_init=skip_display_init)
 
     def run_python(run_args, env, timeout, log_prefix):
@@ -196,6 +199,8 @@ def main(argv):
     else:
         cmd = cmd + ["--crash", "prod"]
 
+    change_info = ChangeInfo(args.change_info)
+
     with ServerConfig(presubmit, args) as cfg:
         if not target == "windows":
             # sccache does not (yet?) make life better on windows in gce.
@@ -210,7 +215,41 @@ def main(argv):
             and not args.gfxstream_only
             and (args.prebuilts is None)
         ):
-            run_python(launcher + cmd + ["--task", "IntegrationTest"], cfg.get_env(), timeout=3600, log_prefix="tst")
+            run_python(
+                launcher + cmd + ["--task", "IntegrationTest"],
+                cfg.get_env(),
+                timeout=3600,
+                log_prefix="tst",
+            )
+
+            # Run adt-infra presubmit if needed.
+            e2e_changes = change_info.get_commits_by_project(
+                "platform/external/adt-infra"
+            )
+            if e2e_changes:
+                e2e = os.path.join(
+                    AOSP_ROOT,
+                    "external",
+                    "adt-infra",
+                    "pytest",
+                    "test_embedded",
+                    "run_tests.py",
+                )
+                run_python(
+                    [
+                        e2e,
+                        "--build_dir",
+                        args.dist_dir,
+                        "-logdir",
+                        os.path.join(args.dist_dir, "testlogs"),
+                        "--failures_as_errors",
+                        "--presubmit",
+                    ]
+                    + e2e_changes,
+                    cfg.get_env(),
+                    timeout=3600,
+                    log_prefix="e2e",
+                )
 
     logging.info("Build completed!")
 
