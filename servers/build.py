@@ -69,6 +69,7 @@ def build_aemu(args):
                 "--config=debug",
                 f"--//hardware/generic/goldfish/emulator:build_id={build_id}",
             ]
+            + (["--bes_upload_mode=wait_for_upload_complete"] if env.is_windows else [])
         )
         targets = release_targets + always_test_targets
         # Skip tests on windows, we still need to figure out some build issues.
@@ -97,6 +98,7 @@ def build_aemu(args):
                 "--config=release",
                 f"--//hardware/generic/goldfish/emulator:build_id={build_id}",
             ]
+            + (["--bes_upload_mode=wait_for_upload_complete"] if env.is_windows else [])
         )
         bzl_release.test(
             release_targets + always_test_targets,
