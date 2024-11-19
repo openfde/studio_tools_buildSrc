@@ -24,6 +24,7 @@ import sys
 
 from server_config import ServerConfig
 from pyrunner import AospPyRunner
+from change_info import ChangeInfo
 
 from utils import (
     PYTHON_EXE,
@@ -185,6 +186,10 @@ def main(argv):
     if args.prebuilts is not None:
         cmd = cmd + ["--prebuilts"] + args.prebuilts
 
+    change = ChangeInfo(args.change_info)
+    print(change)
+
+    exit(1)
     # Make sure the dist directory exists.
     os.makedirs(args.dist_dir, exist_ok=True)
 
