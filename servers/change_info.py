@@ -38,7 +38,7 @@ class ChangeInfo:
         Args:
             filename (str): The path to the JSON file containing change info.
         """
-        if Path(filename).exists():
+        if filename and Path(filename).exists():
             with open(filename, "r") as f:
                 self.data = json.load(f)
         else:
