@@ -36,7 +36,7 @@ def copy_all(srcs: Iterable[Path], dest: Path):
 
 
 def generate_aemu_bazel(args):
-    with build_environment.BuildEnvironment(args) as env:
+    with build_environment.create_build_environment(args) as env:
         amc = (
             env.repo_root
             / "external"
