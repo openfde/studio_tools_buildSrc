@@ -20,11 +20,13 @@ import logging
 import platform
 import shutil
 import sys
-from typing import Iterable
-import build_environment
-import bazel
 import time
 from pathlib import Path
+from typing import Iterable
+
+import bazel
+import build_environment
+import sym_upload
 from change_info import ChangeInfo
 from log_handler import config_logging
 
@@ -83,6 +85,15 @@ def build_aemu(args):
     test_targets = ["//hardware/generic/goldfish/emulator:emulator_unit_tests"]
 
     with build_environment.create_build_environment(args) as env:
+        if env.is_windows():
+            release_targets += [
+                "//hardware/generic/goldfish/emulator:package_goldfish_pdbs"
+            ]
+        else:
+            release_targets += [
+                "//hardware/generic/goldfish/emulator:package_goldfish_symbols"
+            ]
+
         logs_dir = env.dist_dir / "logs"
         logs_dir.mkdir(exist_ok=True)
         build_id = "snapshot" if env.is_presubmit else env.build_id
@@ -97,7 +108,7 @@ def build_aemu(args):
         )
         targets = release_targets + always_test_targets
         # Skip tests on windows, we still need to figure out some build issues.
-        if not env.is_windows:
+        if not env.is_windows():
             targets += test_targets
         bzl_debug.test(
             targets,
@@ -138,6 +149,18 @@ def build_aemu(args):
         artifacts = bzl_release.query_artifacts(release_targets)
         copy_all(artifacts, env.dist_dir)
 
+        uploader = sym_upload.Symuploader(env, bzl_release)
+        if env.is_windows():
+            uploader.upload_artifacts(
+                ["//hardware/generic/goldfish/emulator:goldfish_binaries"]
+            )
+        else:
+            uploader.upload_artifacts(
+                [
+                    "//hardware/generic/goldfish/emulator:package_goldfish_symbols_extract"
+                ]
+            )
+
 
 def main():
     config_logging()
@@ -171,6 +194,7 @@ def main():
         "--change_info",
         help="Path to the change_info.json file that is provided by the build bots",
     )
+
 
     args = parser.parse_args()
     if "trusty" in args.target:
