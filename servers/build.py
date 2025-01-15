@@ -83,6 +83,15 @@ def build_aemu(args):
     test_targets = ["//hardware/generic/goldfish/emulator:emulator_unit_tests"]
 
     with build_environment.create_build_environment(args) as env:
+        if env.is_windows():
+            release_targets += [
+                "//hardware/generic/goldfish/emulator:package_goldfish_pdbs"
+            ]
+        else:
+            release_targets += [
+                "//hardware/generic/goldfish/emulator:package_goldfish_symbols"
+            ]
+
         logs_dir = env.dist_dir / "logs"
         logs_dir.mkdir(exist_ok=True)
         build_id = "snapshot" if env.is_presubmit else env.build_id
@@ -97,7 +106,7 @@ def build_aemu(args):
         )
         targets = release_targets + always_test_targets
         # Skip tests on windows, we still need to figure out some build issues.
-        if not env.is_windows:
+        if not env.is_windows():
             targets += test_targets
         bzl_debug.test(
             targets,
@@ -137,6 +146,43 @@ def build_aemu(args):
         )
         artifacts = bzl_release.query_artifacts(release_targets)
         copy_all(artifacts, env.dist_dir)
+
+        if not env.is_windows():
+            upload_symbols(env, bzl_release)
+        else:
+            upload_pdbs(env, bzl_release)
+
+
+def upload_pdbs(env: build_environment.BuildEnvironment, bzl: bazel.BazelCmd):
+    for pdb in bzl.query_artifacts(
+        ["//hardware/generic/goldfish/emulator:package_goldfish_pdbs_extract"]
+    ):
+        bzl.run(
+            target="@com_google_breakpad//:sym_upload",
+            params=[
+                "-p",
+                str(pdb),
+                env.crashpad_server,
+                env.crashpad_symbol_server_key,
+            ],
+        )
+
+
+def upload_symbols(env: build_environment.BuildEnvironment, bzl: bazel.BazelCmd):
+    for sym in bzl.query_artifacts(
+        ["//hardware/generic/goldfish/emulator:package_goldfish_symbols_extract"]
+    ):
+        bzl.run(
+            target="@com_google_breakpad//:sym_upload",
+            params=[
+                "-p",
+                "sym-upload-v2",
+                "-k",
+                env.crashpad_symbol_server_key,
+                str(sym),
+                env.crashpad_server,
+            ],
+        )
 
 
 def main():
