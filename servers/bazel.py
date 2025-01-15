@@ -27,6 +27,13 @@ _PLATFORM_TARGETS_BY_NAME = {
     "windows_x64": "@//build/bazel/platforms:windows_x64",
 }
 
+_PLATFORM_TARGET_FLAGS = {
+    "linux_x64": [],
+    "mac_aarch64": ["--xcode_version", "14.3.0.14E222b"],
+    "mac_x64": ["--xcode_version", "14.3.0.14E222b"],
+    "windows_x64": [],
+}
+
 ExitCodeType = TypeVar("ExitCodeType", bound="BaseExitCode")
 
 
@@ -176,12 +183,14 @@ class BazelCmd:
                 _PLATFORM_TARGETS_BY_NAME[self._env.target_platform]
             )
         )
+        cmd.extend(_PLATFORM_TARGET_FLAGS[self._env.target_platform])
         cmd.extend(extra_flags)
         if not allow_analysis_cache_discard:
             cmd.append("--noallow_analysis_cache_discard")
         if queries:
             cmd.append("--")
             cmd.extend(queries)
+
         return cmd
 
     @functools.cached_property
