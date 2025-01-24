@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c8bae89_c0c44f89",
+        "filename": "servers/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-01-24T22:55:03Z",
+      "side": 1,
+      "message": "For `rcache` to actually work, you\u0027ll need the credentials. I haven\u0027t put up any doc for that yet, but in short:\n\n* glinux workstation: add the following line in `~/.bazelrc`:\n  ```\n  common --credential_helper\u003d/google/src/head/depot/google3/devtools/blaze/bazel/credhelper/credhelper\n  ```\n  then `gcert`.\n* other machines: add the following line in `~/.bazelrc` (`%USERPROFILE%\\.bazelrc`):\n  ```\n  common --google_default_credentials\n  ```\n  then:\n  ```\n  gcloud auth application-default login --project\u003d\"emulator-builds\" \u0026\u0026 gcloud auth application-default set-quota-project emulator-builds\n  ```\n\nAnd, using rcache may make the build faster or a bit slower, depends on hit rate.",
+      "range": {
+        "startLine": 178,
+        "startChar": 85,
+        "endLine": 178,
+        "endChar": 91
+      },
+      "revId": "4ca370074396ae99faa7b21627c5a688cbc02213",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
