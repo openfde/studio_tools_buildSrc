@@ -90,7 +90,7 @@ def build_aemu(args):
 
         bzl_debug = bzl.with_build_flags(
             [
-                "--config=ci",
+                f"--config={args.config}",
                 "--config=debug",
                 f"--//hardware/generic/goldfish/emulator:build_id={build_id}",
             ]
@@ -118,7 +118,7 @@ def build_aemu(args):
 
         bzl_release = bzl.with_build_flags(
             [
-                "--config=ci",
+                f"--config={args.config}",
                 "--config=release",
                 f"--//hardware/generic/goldfish/emulator:build_id={build_id}",
             ]
@@ -170,6 +170,12 @@ def main():
     parser.add_argument(
         "--change_info",
         help="Path to the change_info.json file that is provided by the build bots",
+    )
+    parser.add_argument(
+        "--config",
+        type=str,
+        default="ci",
+        help="The configuration to use, buildbots should use 'ci', local developers 'rcache'",
     )
 
     args = parser.parse_args()
