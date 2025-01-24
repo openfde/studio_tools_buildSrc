@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beab5fdd_6d2c0bf7",
+        "filename": "servers/build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-01-24T19:34:06Z",
+      "side": 1,
+      "message": "nit: should you skip uploading if no `crashpad_symbol_server_key` is found?",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 164,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c67b8740_02e6914f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "servers/build.py",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "        if env.crashpad_symbol_server_key:\n            uploader \u003d sym_upload.Symuploader(env, bzl_release)\n"
+            },
+            {
+              "path": "servers/build.py",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "            if env.is_windows():\n                symbol_zip_file \u003d bzl_release.query_artifacts(\n                    [\"//hardware/generic/goldfish/emulator:release\"]\n                )[0]\n                # Ignoring an issue around processing of .dll\u0027s for now\n                uploader.upload_from_zip(symbol_zip_file, ignore_failures\u003dTrue)\n            else:\n                symbol_zip_file \u003d bzl_release.query_artifacts(\n                    [\"//hardware/generic/goldfish/emulator:package_goldfish_symbols\"]\n                )[0]\n                uploader.upload_from_zip(symbol_zip_file)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "01515e787ec8de958f2006a368da0f42940a518d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

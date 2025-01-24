@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "342cf088_1c0198a0",
+        "filename": "servers/bazel.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-01-24T19:34:06Z",
+      "side": 1,
+      "message": "For `bazel run`, the exit code can also be what the binary returns - so interpreting it as a bazel error is not always right. Maybe just set `throw_on_failure\u003dTrue` instead?",
+      "range": {
+        "startLine": 317,
+        "startChar": 38,
+        "endLine": 317,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d7002a60_c450835a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "servers/bazel.py",
+              "range": {
+                "startLine": 314,
+                "startChar": 0,
+                "endLine": 320,
+                "endChar": 0
+              },
+              "replacement": "        result \u003d self._env.run(cmd, throw_on_failure\u003dTrue, timeout\u003dtimeout)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dca4260b1f1f1815ed2647348eb4d11cff3b94f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1061c681_e823e560",
+        "filename": "servers/sym_upload.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-01-24T19:34:06Z",
+      "side": 1,
+      "message": "prefer bare `raise`.",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7e050136_b4f47cf0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "servers/sym_upload.py",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "                raise\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dca4260b1f1f1815ed2647348eb4d11cff3b94f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
