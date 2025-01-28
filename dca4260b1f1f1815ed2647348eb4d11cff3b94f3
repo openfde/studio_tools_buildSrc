@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b67c435_6c3bd82e",
+        "filename": "servers/bazel.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2025-01-28T18:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "342cf088_1c0198a0",
+      "range": {
+        "startLine": 317,
+        "startChar": 38,
+        "endLine": 317,
+        "endChar": 63
+      },
+      "revId": "dca4260b1f1f1815ed2647348eb4d11cff3b94f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1061c681_e823e560",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "dca4260b1f1f1815ed2647348eb4d11cff3b94f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "161395f9_86adb7c4",
+        "filename": "servers/sym_upload.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2025-01-28T18:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1061c681_e823e560",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 25
+      },
       "revId": "dca4260b1f1f1815ed2647348eb4d11cff3b94f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
