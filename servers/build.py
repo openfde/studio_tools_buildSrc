@@ -269,6 +269,7 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as e:
+        raise e
         logging.fatal("Build failed due to %s", e)
         sys.exit(1)
     finally:
