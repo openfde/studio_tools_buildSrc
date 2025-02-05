@@ -25,6 +25,17 @@ from typing import Dict, List, Optional, Union
 
 from log_handler import LogHandler
 
+_SYSTEM_TO_TARGET = {
+    "linux": "linux_x64",
+    "darwin": "mac_aarch64",
+    "windows": "windows_x64",
+}
+
+
+def default_target() -> str:
+    return _SYSTEM_TO_TARGET[platform.system().lower()]
+
+
 try:
     import winreg
 except ModuleNotFoundError:
@@ -93,19 +104,15 @@ class CommandFailedException(Exception):
         self.exit_code = exit_code
 
 
-class BuildEnvironment:
+class BazelEnvironment:
     """Base class that configures the environment and tracks the time it takes to run the build."""
 
-    build_id: str
     build_target: Optional[str]
-    is_presubmit: bool
     host_platform: str
     target_platform: str
     repo_root: pathlib.Path
     user: str
-    dist_dir: pathlib.Path
     tmp_dir: Optional[pathlib.Path]
-    crashpad_symbol_server_key: str
 
     _start_time: float
     _cmd_env: Dict[str, str]
@@ -118,34 +125,19 @@ class BuildEnvironment:
         repo_root: pathlib.Path = find_repo_root(os.environ),
         user: str = _getuser(),
     ):
-        self.build_id = args.build_id
         self.build_target = env.get("BUILD_TARGET_NAME")
-        self.is_presubmit = self.build_id.startswith("P")
         self.host_platform = platform.system().lower()
-        self.target_platform = args.target
+        self.target_platform = (
+            args.target if hasattr(args, "target") else default_target()
+        )
         self.repo_root = repo_root
         self.user = user
-        self.dist_dir = pathlib.Path(args.dist)
         self.tmp_dir = os.environ.get("TMPDIR")
 
         self._start_time = time.time()
         self._cmd_env = env.copy()
         self._cmd_env["PYTHONUNBUFFERED"] = "1"
         self._log_handler = LogHandler()
-        self.crashpad_symbol_server_key = os.environ.get("EMULATOR_SYMBOL_SERVER_KEY")
-        self.crashpad_server = "https://prod-crashsymbolcollector-pa.googleapis.com"
-        if self.is_presubmit:
-            self.crashpad_server = (
-                "https://staging-crashsymbolcollector-pa.googleapis.com"
-            )
-
-        if not self.crashpad_symbol_server_key:
-            key_path = pathlib.Path.home() / ".emulator_symbol_server_key"
-            try:
-                with open(key_path, "r") as f:
-                    self.crashpad_symbol_server_key = f.read().strip()
-            except FileNotFoundError:
-                logging.error("Error: Symbol server key file not found at %s", key_path)
 
     def get_env(self):
         """Gets the OS environment that should be used when running a program."""
@@ -157,7 +149,6 @@ class BuildEnvironment:
         logging.info(json.dumps(self._cmd_env, sort_keys=True))
         logging.info("=" * 140)
 
-        self.dist_dir.mkdir(exist_ok=True, parents=True)
         self._start_time = time.time()
         return self
 
@@ -256,7 +247,50 @@ class BuildEnvironment:
         return result
 
 
-class LinuxBuildEnvironment(BuildEnvironment):
+class BuildEnvironment(BazelEnvironment):
+    """Base class that configures the environment and tracks the time it takes to run the build."""
+
+    build_id: str
+    is_presubmit: bool
+    dist_dir: pathlib.Path
+    crashpad_symbol_server_key: str
+
+    def __init__(
+        self,
+        args: argparse.Namespace,
+        env: Dict[str, str] = os.environ,
+        repo_root: pathlib.Path = find_repo_root(os.environ),
+        user: str = _getuser(),
+    ):
+        super().__init__(args, env, repo_root, user)
+        self.build_id = args.build_id if hasattr(args, "build_id") else "PNONE"
+        self.build_target = env.get("BUILD_TARGET_NAME")
+        self.is_presubmit = self.build_id.startswith("P")
+        self.dist_dir = (
+            pathlib.Path(args.dist) if hasattr(args, "build_id") else "PNONE"
+        )
+
+        self.crashpad_symbol_server_key = os.environ.get("EMULATOR_SYMBOL_SERVER_KEY")
+        self.crashpad_server = "https://prod-crashsymbolcollector-pa.googleapis.com"
+        if self.is_presubmit:
+            self.crashpad_server = (
+                "https://staging-crashsymbolcollector-pa.googleapis.com"
+            )
+
+        if not self.crashpad_symbol_server_key:
+            key_path = pathlib.Path.home() / ".emulator_symbol_server_key"
+            try:
+                with open(key_path, "r") as f:
+                    self.crashpad_symbol_server_key = f.read().strip()
+            except FileNotFoundError:
+                logging.error("Error: Symbol server key file not found at %s", key_path)
+
+    def __enter__(self):
+        self.dist_dir.mkdir(exist_ok=True, parents=True)
+        return super.enter()
+
+
+class LinuxBazelEnvironment(BazelEnvironment):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         python_dir = (
@@ -268,7 +302,7 @@ class LinuxBuildEnvironment(BuildEnvironment):
             self.python = pathlib.Path(sys.executable)
 
 
-class WindowsBuildEnvironment(BuildEnvironment):
+class WindowsBazelEnvironment(BazelEnvironment):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         python_dir = (
@@ -289,7 +323,7 @@ class WindowsBuildEnvironment(BuildEnvironment):
         return True
 
 
-class MacOSBuildEnvironment(BuildEnvironment):
+class MacOSBazelEnvironment(BazelEnvironment):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         python_dir = (
@@ -304,6 +338,24 @@ class MacOSBuildEnvironment(BuildEnvironment):
         self._cmd_env["DEVELOPER_DIR"] = xcode_path
 
 
+class WindowsBuildEnvironment(WindowsBazelEnvironment, BuildEnvironment):
+    def __init__(self, *args, **kwargs):
+        WindowsBazelEnvironment.__init__(self, *args, **kwargs)
+        BuildEnvironment.__init__(self, *args, **kwargs)
+
+
+class LinuxBuildEnvironment(LinuxBazelEnvironment, BuildEnvironment):
+    def __init__(self, *args, **kwargs):
+        LinuxBazelEnvironment.__init__(self, *args, **kwargs)
+        BuildEnvironment.__init__(self, *args, **kwargs)
+
+
+class MacOSBuildEnvironment(MacOSBazelEnvironment, BuildEnvironment):
+    def __init__(self, *args, **kwargs):
+        MacOSBazelEnvironmentBazelEnvironment.__init__(self, *args, **kwargs)
+        BuildEnvironment.__init__(self, *args, **kwargs)
+
+
 def create_build_environment(args: argparse.Namespace) -> BuildEnvironment:
     """Factory function to create the appropriate BuildEnvironment subclass."""
     host_platform = platform.system().lower()
@@ -313,5 +365,18 @@ def create_build_environment(args: argparse.Namespace) -> BuildEnvironment:
         return LinuxBuildEnvironment(args)
     elif host_platform == "darwin":  # macOS
         return MacOSBuildEnvironment(args)
+    else:
+        raise ValueError(f"Unsupported platform: {host_platform}")
+
+
+def create_bazel_environment(args: argparse.Namespace) -> BuildEnvironment:
+    """Factory function to create the appropriate BazelEnvironment subclass."""
+    host_platform = platform.system().lower()
+    if host_platform == "windows":
+        return WindowsBazelEnvironment(args)
+    elif host_platform == "linux":
+        return LinuxBazelEnvironment(args)
+    elif host_platform == "darwin":  # macOS
+        return MacOSBazelEnvironment(args)
     else:
         raise ValueError(f"Unsupported platform: {host_platform}")
