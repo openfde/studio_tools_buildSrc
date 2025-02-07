@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a867d1c8_5120df4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-02-07T18:56:45Z",
+      "side": 1,
+      "message": "As this is submitted, should the local hook from aosp/3476493 be removed?",
+      "revId": "413c59d3d72c12fb347ff2254ef9bfab97cafade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
