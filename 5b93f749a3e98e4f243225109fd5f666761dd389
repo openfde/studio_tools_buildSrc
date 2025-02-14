@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61a702a4_a1731e0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1039338
+      },
+      "writtenOn": "2025-02-14T11:20:53Z",
+      "side": 1,
+      "message": "Hakan, I work on Metalava and have deprecated `--api-version-names` and am in the process of migrating any uses of it to the new mechanism `--api-version-signature-pattern` which is part of the work to unify the Android and AndroidX ways of generating version metadata.\n\nI migrated AndroidX off it in these two changes:\n1. https://r.android.com/3445749\n2. https://r.android.com/3471714\n\nI have applied the equivalent changes here. I had to tweak it because you did not do things exactly the same way as AndroidX did. I am not an expert on gradle builds by any measure but I do know that it is easy to mess up by resolving values too early in the build so I tried to use `Property\u003c...\u003e` and similar just as you did. However, I did make it more like how AndroidX did it in places as that made it easier to apply these changes.\n\nI tried to test it using `cd base/build-system \u0026\u0026 ../../gradlew test` but it failed before and after my change. I did verify that my changes compiled, because it failed with a compile error otherwise.\n\nWhat I did in AndroidX was delete and then generate the `apiLevels.json` before and after making my change and verified that they were identical but I don\u0027t know how to do that for this change.\n\nWould you be able to help?",
+      "revId": "5b93f749a3e98e4f243225109fd5f666761dd389",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
